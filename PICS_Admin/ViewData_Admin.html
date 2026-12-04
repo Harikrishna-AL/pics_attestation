@@ -1,528 +1,762 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<link rel="stylesheet" href="Assets/css/Admin_common.css">
-<script src="Assets/js/message.js" defer></script>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="Assets/css/Admin_common.css">
+    <script src="Assets/js/message.js" defer></script>
 
-<title>View Data</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<!-- PDF Download Button -->
+    <title>View Data</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- PDF Download Button -->
 
-<style>
-:root{--accent:#6366f1;--accent-2:#eef2ff;--muted:#6b7280}
-.page-wrap { padding: 20px 30px; }
-.back-link { color: #1d4ed8; font-size: 16px; text-decoration: underline; cursor: pointer; padding-left: 5px; }
-.back-link:hover { color: #1e40af; text-decoration-thickness: 2px; }
-.top-title { font-size: 22px; font-weight: 600; margin-top: 10px; margin-bottom: 12px; }
-.grid-wrapper { width: 100%; overflow-x: auto; overflow-y: auto; max-height: 650px; border: 1px solid #d1d5db; border-radius: 12px; background: #f8fafc; box-shadow: 0 6px 18px rgba(99,102,241,0.06); }
-.table thead th { position: sticky; top: 0; background: var(--accent-2); color: var(--accent); font-weight: 700; z-index: 10; border-bottom: 2px solid rgba(99,102,241,0.15); }
-.table tbody tr:nth-child(even) { background: #ffffff; }
-.table tbody tr:hover { background: #eef2ff; }
-.filter-box { width: 100%; }
-.header-cell { display:flex; gap:6px; align-items:center; }
-.filter-icon { width:18px; height:18px; display:inline-block; cursor:pointer; border-radius:3px; padding:2px; }
-.filter-icon svg { display:block; }
-/* filter popup */
-.filter-popup { position:absolute; min-width:220px; background:#fff; border:1px solid #e6e9f8; box-shadow:0 8px 24px rgba(15,23,42,0.08); border-radius:8px; padding:12px; z-index:9999; }
-.filter-popup .btn-apply { background:#10b981; color:#fff; border:none; padding:6px 12px; border-radius:6px; }
-.filter-popup .btn-cancel { background:#fff; border:1px solid #e6e9f8; padding:6px 12px; border-radius:6px; margin-left:8px; }
-.small-muted { color:var(--muted); font-size:13px }
-/* spinner */
-.loader-wrap { position:relative; }
-.loader { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.6); z-index:50; }
-/* pagination */
-.pagination { padding:10px; display:flex; gap:8px; align-items:center; justify-content:flex-end; }
-.page-btn { border:1px solid #e6e9f8; background:#fff; padding:6px 10px; border-radius:6px; cursor:pointer }
-.page-btn.disabled { opacity:0.5; cursor:not-allowed }
-.no-records { padding:20px; text-align:center; color:var(--muted); }
-/* Pagination container */
-.pagination {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 10px;
-}
+    <style>
+        :root {
+            --accent: #6366f1;
+            --accent-2: #eef2ff;
+            --muted: #6b7280
+        }
 
-/* Arrow buttons (first/prev/next/last) */
-.page-btn {
-    background: #f0f3ff;               /* light blue */
-    border: 1px solid #d8ddff;         /* soft border */
-    color: #4f46e5;                    /* grid blue */
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
+        .page-wrap {
+            padding: 20px 30px;
+        }
 
-.page-btn:hover:not(.disabled) {
-    background: #e4e9ff;
-}
+        .back-link {
+            color: #1d4ed8;
+            font-size: 16px;
+            text-decoration: underline;
+            cursor: pointer;
+            padding-left: 5px;
+        }
 
-.page-btn.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
+        .back-link:hover {
+            color: #1e40af;
+            text-decoration-thickness: 2px;
+        }
 
-/* Page number buttons */
-.page-numbers button {
-    background: #ffffff;
-    border: 1px solid #d8ddff;
-    color: #4f46e5;
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.2s ease;
-    min-width: 36px;
-    text-align: center;
-}
+        .top-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
 
-.page-numbers button:hover:not(.active) {
-    background: #eef2ff;
-}
+        .grid-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 650px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            background: #f8fafc;
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.06);
+        }
 
-.page-numbers .active {
-    background: #4f46e5 !important;   /* active blue */
-    color: white !important;
-    border-color: #4f46e5 !important;
-}
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background: var(--accent-2);
+            color: var(--accent);
+            font-weight: 700;
+            z-index: 10;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.15);
+        }
 
-/* Ellipsis (…) */
-.page-ellipsis {
-    padding: 6px 10px;
-    color: #6b7280;
-    font-size: 14px;
-}
+        .table tbody tr:nth-child(even) {
+            background: #ffffff;
+        }
 
-/* Items per page + page info text */
-.items-text, .range-text {
-    color: #6b7280;
-    font-size: 13px;
-}
-.back-circle {
-    background: #3a3a3a;      /* dark grey */
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;           /* white arrow */
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.2s ease;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
+        .table tbody tr:hover {
+            background: #eef2ff;
+        }
 
-.back-circle:hover {
-    background: #2b2b2b;
-}
+        .filter-box {
+            width: 100%;
+        }
 
-.back-circle:active {
-    transform: scale(0.92);
-}
-.top-bar {
-    display: flex;
-    align-items: center;
-    gap: 20px;  /* space between title and button */
-}
+        .header-cell {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
 
+        .filter-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            cursor: pointer;
+            border-radius: 3px;
+            padding: 2px;
+        }
 
-.reset-filter-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
+        .filter-icon svg {
+            display: block;
+        }
 
-/* Toggle label */
-.toggle-label {
-    font-size: 15px;
-    color: #374151;
-    font-weight: 500;
-}
+        /* filter popup */
+        .filter-popup {
+            position: absolute;
+            min-width: 220px;
+            background: #fff;
+            border: 1px solid #e6e9f8;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            border-radius: 8px;
+            padding: 12px;
+            z-index: 9999;
+        }
 
-/* Switch */
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 44px;
-    height: 22px;
-}
+        .filter-popup .btn-apply {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
 
-.switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
+        .filter-popup .btn-cancel {
+            background: #fff;
+            border: 1px solid #e6e9f8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-left: 8px;
+        }
 
-.slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-color: #d1d5db;
-    transition: .3s;
-    border-radius: 34px;
-}
+        .small-muted {
+            color: var(--muted);
+            font-size: 13px
+        }
 
-.slider:before {
-    position: absolute;
-    content: "";
-    height: 18px;
-    width: 18px;
-    left: 2px;
-    bottom: 2px;
-    background-color: white;
-    transition: .3s;
-    border-radius: 50%;
-}
+        /* spinner */
+        .loader-wrap {
+            position: relative;
+        }
 
-.switch input:checked + .slider {
-    background-color: #3b82f6;
-}
+        .loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.6);
+            z-index: 50;
+        }
 
-.switch input:checked + .slider:before {
-    transform: translateX(22px);
-}
-.grid-reset-flash {
-    animation: flash 0.5s ease;
-}
+        /* pagination */
+        .pagination {
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: flex-end;
+        }
 
-@keyframes flash {
-    from { background-color: #e0f2ff; }
-    to { background-color: transparent; }
-}
+        .page-btn {
+            border: 1px solid #e6e9f8;
+            background: #fff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer
+        }
 
-.pdf-btn {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: var(--accent);
-  color: #fff;
-  padding: 10px 18px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-  z-index: 9999;
-}
-.pdf-btn:hover { background:#4f46e5; }
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed
+        }
 
-.pdf-download-btn {
-    position: absolute;
-    right: 20px;
-    margin-top: 30px;
-    z-index: 10;
-}
-.pdf-btn-fixed {
-    display: inline-block;
-    background: #6366f1;
-    color: white;
-    font-weight: 600;
-    padding: 10px 18px;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
+        .no-records {
+            padding: 20px;
+            text-align: center;
+            color: var(--muted);
+        }
 
-    position: relative;
-    float: right;
-    margin-top: 20px;     /* gap from pagination */
-    margin-right: 10px;   /* right spacing */
-    margin-bottom: 25px;  /* NEW: gap from bottom */
-}
-.logout-btn {
-    position: absolute;
-    top: 15px;        /* place near top */
-    right: 20px;      /* place at right */
-    background: #ff4d4f;
-    border: none;
-    color: white;
-    padding: 8px 15px;
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 5px;
-    z-index: 9999;    /* ensure stays above content */
-}
-.title-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-}
+        /* Pagination container */
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 10px;
+        }
 
-.insert-link {
-    font-size: 15px;
-    font-weight: 600;
-    color: #6366f1;
-    cursor: pointer;
-    padding: 6px 12px;
-    border-radius: 8px;
-    background: #eef2ff;
-    border: 1px solid #c7d2fe;
-    transition: 0.2s ease-in-out;
-}
+        /* Arrow buttons (first/prev/next/last) */
+        .page-btn {
+            background: #f0f3ff;
+            /* light blue */
+            border: 1px solid #d8ddff;
+            /* soft border */
+            color: #4f46e5;
+            /* grid blue */
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
 
-.insert-link:hover {
-    background: #dbe4ff;
-    color: #4338ca;
-    border-color: #818cf8;
-    transform: translateY(-1px);
-}
-.modify-link {
-    font-size: 15px;
-    font-weight: 600;
-    color: #6366f1;
-    cursor: pointer;
-    padding: 6px 12px;
-    border-radius: 8px;
-    background: #eef2ff;
-    border: 1px solid #c7d2fe;
-    transition: 0.2s ease-in-out;
-    margin-top: -4px;      /* NEW - moves Modify closer to Insert */
-    display: inline-block; /* NEW - removes unwanted spacing */
-}
+        .page-btn:hover:not(.disabled) {
+            background: #e4e9ff;
+        }
 
-.modify-link:hover {
-    background: #dbe4ff;
-    color: #4338ca;
-    border-color: #818cf8;
-    transform: translateY(-1px);
-}
+        .page-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
 
-body {
-    padding-top: 20px; /* pushes content down so logout button won't overlap */
-}
-.home-btn {
-    padding: 8px 20px;
-    background: linear-gradient(135deg, #00c6ff, #0072ff);
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 25px;
-    box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
-    transition: 0.3s;
-}
+        /* Page number buttons */
+        .page-numbers button {
+            background: #ffffff;
+            border: 1px solid #d8ddff;
+            color: #4f46e5;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            min-width: 36px;
+            text-align: center;
+        }
 
-.home-btn:hover {
-    transform: scale(1.08);
-}
+        .page-numbers button:hover:not(.active) {
+            background: #eef2ff;
+        }
+
+        .page-numbers .active {
+            background: #4f46e5 !important;
+            /* active blue */
+            color: white !important;
+            border-color: #4f46e5 !important;
+        }
+
+        /* Ellipsis (…) */
+        .page-ellipsis {
+            padding: 6px 10px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Items per page + page info text */
+        .items-text,
+        .range-text {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .back-circle {
+            background: #3a3a3a;
+            /* dark grey */
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            /* white arrow */
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-circle:hover {
+            background: #2b2b2b;
+        }
+
+        .back-circle:active {
+            transform: scale(0.92);
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            /* space between title and button */
+        }
 
 
+        .reset-filter-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-.whatsapp-btn{
-    background:#25D366;
-    color:white;
-    border:none;
-    border-radius:25px;
-    padding:8px 14px;
-    cursor:pointer;
-    font-weight:600;
-}
+        /* Toggle label */
+        .toggle-label {
+            font-size: 15px;
+            color: #374151;
+            font-weight: 500;
+        }
 
-.whatsapp-btn i{
-    font-size:18px;
-    margin-right:6px;
-}
-.whatsapp-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(37,211,102,0.45);
-}
+        /* Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
 
-.uae-tooltip {
-    position: relative;
-    display: inline-block;
-}
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
 
-.tooltip-text {
-    visibility: hidden;
-    width: 320px;
-    background: #f4ecd8;
-    color: #5b4339;
-    padding: 12px 14px;
-    border-left: 5px solid #f0c419;
-    border-radius: 8px;
-    position: absolute;
-    z-index: 99999;
-    top: -70px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-    opacity: 0;
-    transition: all 0.2s ease;
-}
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #d1d5db;
+            transition: .3s;
+            border-radius: 34px;
+        }
 
-.uae-tooltip:hover .tooltip-text {
-    visibility: visible;
-    opacity: 1;
-}
-</style>
-<link rel="stylesheet" href="Assets/css/pics_theme.css">
-<style>
-/* ===== PICS blue theme - page specific (visual only) ===== */
-body { background: var(--pics-page-bg); font-family: var(--pics-font); color: var(--pics-ink); min-height: 100vh; }
-.page-wrap { padding: 24px 32px; }
-.top-bar { flex-wrap: wrap; margin-bottom: 16px; }
-.top-title { color: var(--pics-blue-900); font-size: 26px; font-weight: 700; letter-spacing: -.3px; margin: 0; }
-.reset-filter-box { background: #fff; border: 1px solid var(--pics-line); border-radius: 999px; padding: 6px 14px; box-shadow: var(--pics-shadow); }
-.toggle-label { color: var(--pics-blue-900); font-size: 13.5px; margin: 0; }
-.pagination { background: #fff; border: 1px solid var(--pics-line); border-radius: 14px; margin-top: 14px; box-shadow: var(--pics-shadow); padding: 10px 14px; }
-.small-muted, .range-text { color: var(--pics-muted); }
-.no-records { color: var(--pics-muted); font-weight: 500; }
-.whatsapp-btn { box-shadow: 0 6px 14px rgba(37, 211, 102, .30); font-family: var(--pics-font); }
-.tooltip-text { background: #fff; color: var(--pics-ink); border-left-color: var(--pics-blue-600); box-shadow: var(--pics-shadow-lg); }
-</style>
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        .switch input:checked+.slider {
+            background-color: #3b82f6;
+        }
+
+        .switch input:checked+.slider:before {
+            transform: translateX(22px);
+        }
+
+        .grid-reset-flash {
+            animation: flash 0.5s ease;
+        }
+
+        @keyframes flash {
+            from {
+                background-color: #e0f2ff;
+            }
+
+            to {
+                background-color: transparent;
+            }
+        }
+
+        .pdf-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+        }
+
+        .pdf-btn:hover {
+            background: #4f46e5;
+        }
+
+        .pdf-download-btn {
+            position: absolute;
+            right: 20px;
+            margin-top: 30px;
+            z-index: 10;
+        }
+
+        .pdf-btn-fixed {
+            display: inline-block;
+            background: #6366f1;
+            color: white;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+
+            position: relative;
+            float: right;
+            margin-top: 20px;
+            /* gap from pagination */
+            margin-right: 10px;
+            /* right spacing */
+            margin-bottom: 25px;
+            /* NEW: gap from bottom */
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 15px;
+            /* place near top */
+            right: 20px;
+            /* place at right */
+            background: #ff4d4f;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 9999;
+            /* ensure stays above content */
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .insert-link {
+            font-size: 15px;
+            font-weight: 600;
+            color: #6366f1;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            transition: 0.2s ease-in-out;
+        }
+
+        .insert-link:hover {
+            background: #dbe4ff;
+            color: #4338ca;
+            border-color: #818cf8;
+            transform: translateY(-1px);
+        }
+
+        .modify-link {
+            font-size: 15px;
+            font-weight: 600;
+            color: #6366f1;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            transition: 0.2s ease-in-out;
+            margin-top: -4px;
+            /* NEW - moves Modify closer to Insert */
+            display: inline-block;
+            /* NEW - removes unwanted spacing */
+        }
+
+        .modify-link:hover {
+            background: #dbe4ff;
+            color: #4338ca;
+            border-color: #818cf8;
+            transform: translateY(-1px);
+        }
+
+        body {
+            padding-top: 20px;
+            /* pushes content down so logout button won't overlap */
+        }
+
+        .home-btn {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.08);
+        }
+
+
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .whatsapp-btn i {
+            font-size: 18px;
+            margin-right: 6px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(37, 211, 102, 0.45);
+        }
+
+        .uae-tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 320px;
+            background: #f4ecd8;
+            color: #5b4339;
+            padding: 12px 14px;
+            border-left: 5px solid #f0c419;
+            border-radius: 8px;
+            position: absolute;
+            z-index: 99999;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+
+        .uae-tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+    <link rel="stylesheet" href="Assets/css/pics_theme.css">
+    <style>
+        /* ===== PICS blue theme - page specific (visual only) ===== */
+        body {
+            background: var(--pics-page-bg);
+            font-family: var(--pics-font);
+            color: var(--pics-ink);
+            min-height: 100vh;
+        }
+
+        .page-wrap {
+            padding: 24px 32px;
+        }
+
+        .top-bar {
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .top-title {
+            color: var(--pics-blue-900);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -.3px;
+            margin: 0;
+        }
+
+        .reset-filter-box {
+            background: #fff;
+            border: 1px solid var(--pics-line);
+            border-radius: 999px;
+            padding: 6px 14px;
+            box-shadow: var(--pics-shadow);
+        }
+
+        .toggle-label {
+            color: var(--pics-blue-900);
+            font-size: 13.5px;
+            margin: 0;
+        }
+
+        .pagination {
+            background: #fff;
+            border: 1px solid var(--pics-line);
+            border-radius: 14px;
+            margin-top: 14px;
+            box-shadow: var(--pics-shadow);
+            padding: 10px 14px;
+        }
+
+        .small-muted,
+        .range-text {
+            color: var(--pics-muted);
+        }
+
+        .no-records {
+            color: var(--pics-muted);
+            font-weight: 500;
+        }
+
+        .whatsapp-btn {
+            box-shadow: 0 6px 14px rgba(37, 211, 102, .30);
+            font-family: var(--pics-font);
+        }
+
+        .tooltip-text {
+            background: #fff;
+            color: var(--pics-ink);
+            border-left-color: var(--pics-blue-600);
+            box-shadow: var(--pics-shadow-lg);
+        }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV6LB6DN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
 </head>
 
 <body>
 
-<div class="page-wrap">
-<button id="backBtn"class="back-circle" onclick="goBack() "style="display:none;">←</button>
-<button class="logout-btn" id="logoutBtn">Logout</button>
+    <div class="page-wrap">
+        <button id="backBtn" class="back-circle" onclick="goBack() " style="display:none;">←</button>
+        <button class="logout-btn" id="logoutBtn">Logout</button>
 
 
-    <div class="top-bar">
-    <div class="top-title">View Data</div>
-  <a href="Home.html" class="home-btn" id="home-btn">
-    🏠 Home
-</a>
-     <div class="insert-link" onclick="goToInsert()" style="display:none;">
-        ➕ Click here to insert data
-    </div>
-   <div class="modify-link" onclick="goToModify()" style="display:none;">
-    ✏️ Click here to modify data
-</div>
+        <div class="top-bar">
+            <div class="top-title">View Data</div>
+            <a href="Home.html" class="home-btn" id="home-btn">
+                🏠 Home
+            </a>
+            <div class="insert-link" onclick="goToInsert()" style="display:none;">
+                ➕ Click here to insert data
+            </div>
+            <div class="modify-link" onclick="goToModify()" style="display:none;">
+                ✏️ Click here to modify data
+            </div>
 
 
-    <div class="reset-filter-box">
-        <label class="toggle-label">Reset All Filters</label>
-        <label class="switch">
-            <input type="checkbox" id="resetFiltersToggle">
-            <span class="slider"></span>
-        </label>
-    </div>
-</div>
-
-
-
-
-    <div class="grid-wrapper loader-wrap">
-        <div id="loader" class="loader" style="display:none;">
-            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+            <div class="reset-filter-box">
+                <label class="toggle-label">Reset All Filters</label>
+                <label class="switch">
+                    <input type="checkbox" id="resetFiltersToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
         </div>
-        <table id="dataTable" class="table table-bordered table-hover align-middle mb-0">
-            <thead>
-                <tr id="headerRow">
-                    <!-- headers generated by JS to keep markup tidy -->
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Rows will be added dynamically here -->
-            </tbody>
-        </table>
-        <div id="noRecords" class="no-records" style="display:none;">No records found</div>
+
+
+
+
+        <div class="grid-wrapper loader-wrap">
+            <div id="loader" class="loader" style="display:none;">
+                <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <table id="dataTable" class="table table-bordered table-hover align-middle mb-0">
+                <thead>
+                    <tr id="headerRow">
+                        <!-- headers generated by JS to keep markup tidy -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be added dynamically here -->
+                </tbody>
+            </table>
+            <div id="noRecords" class="no-records" style="display:none;">No records found</div>
+        </div>
+
+        <div class="pagination" id="paginationControls">
+
+            <div class="small-muted">Rows per page:</div>
+
+            <select id="pageSize" class="form-select form-select-sm" style="width:70px;">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+            </select>
+
+            <!-- flexible space -->
+            <div style="flex:1"></div>
+
+            <!-- FIRST / PREV -->
+            <button id="firstPage" class="page-btn">⏮</button>
+            <button id="prevPage" class="page-btn">◀</button>
+
+            <!-- PAGE NUMBERS (required!) -->
+            <span id="pageNumbers" class="page-numbers"></span>
+
+            <!-- NEXT / LAST -->
+            <button id="nextPage" class="page-btn">▶</button>
+            <button id="lastPage" class="page-btn">⏭</button>
+
+            <!-- Records range info -->
+            <span id="pageInfo" class="range-text"></span>
+        </div>
+
+        <button id="btnDownloadPDF" class="pdf-btn-fixed">Download PDF</button>
+        <button id="btnAmountPDF" class="pdf-btn-fixed" style="right: 160px;">Amount PDF</button>
+
     </div>
+    <!-- Supabase client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Your global config -->
+    <script src="Assets/js/supabaseConfig.js"></script>
+    <script src="Assets/js/Logout.js"></script>
 
-    <div class="pagination" id="paginationControls">
+    <script>
 
-    <div class="small-muted">Rows per page:</div>
-
-    <select id="pageSize" class="form-select form-select-sm" style="width:70px;">
-        <option>10</option>
-        <option>25</option>
-        <option>50</option>
-    </select>
-
-    <!-- flexible space -->
-    <div style="flex:1"></div>
-
-    <!-- FIRST / PREV -->
-    <button id="firstPage" class="page-btn">⏮</button>
-    <button id="prevPage" class="page-btn">◀</button>
-
-    <!-- PAGE NUMBERS (required!) -->
-    <span id="pageNumbers" class="page-numbers"></span>
-
-    <!-- NEXT / LAST -->
-    <button id="nextPage" class="page-btn">▶</button>
-    <button id="lastPage" class="page-btn">⏭</button>
-
-    <!-- Records range info -->
-    <span id="pageInfo" class="range-text"></span>
-</div>
-
-<button id="btnDownloadPDF" class="pdf-btn-fixed">Download PDF</button>
-<button id="btnAmountPDF" class="pdf-btn-fixed" style="right: 160px;">Amount PDF</button>
-
-</div>
- <!-- Supabase client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Your global config -->
-  <script src="Assets/js/supabaseConfig.js"></script>
-  <script src="Assets/js/Logout.js"></script>
-
-  <script>
-
-window.supabaseClient.auth
-  .getSession()
-  .then(({ data }) => {
-    if (!data.session) {
-      window.location.href = "Login_Admin.html";
-      return;
-    }
+        window.supabaseClient.auth
+            .getSession()
+            .then(({ data }) => {
+                if (!data.session) {
+                    window.location.href = "Login_Admin.html";
+                    return;
+                }
 
 
-    // ROLE-BASED BACK BUTTON CONTROL
-    const role = data.session.user.user_metadata?.role;
+                // ROLE-BASED BACK BUTTON CONTROL
+                const role = data.session.user.user_metadata?.role;
 
-    if (role === "staff") {
-        // hide back button for staff
-        const backBtn = document.getElementById("backBtn");
-        if (backBtn) backBtn.style.display = "none";
-    } 
-    else {
-        // show back button for admin
-        //const backBtn = document.getElementById("backBtn");
-        const homebtn = document.getElementById("home-btn");
-homebtn.style.display = "none";
-        //if (backBtn) backBtn.style.display = "inline-block";
-         
+                if (role === "staff") {
+                    // hide back button for staff
+                    const backBtn = document.getElementById("backBtn");
+                    if (backBtn) backBtn.style.display = "none";
+                }
+                else {
+                    // show back button for admin
+                    //const backBtn = document.getElementById("backBtn");
+                    const homebtn = document.getElementById("home-btn");
+                    homebtn.style.display = "none";
+                    //if (backBtn) backBtn.style.display = "inline-block";
 
-    }
-    });
-document.getElementById("logoutBtn")?.addEventListener("click", logoutUser);
+
+                }
+            });
+        document.getElementById("logoutBtn")?.addEventListener("click", logoutUser);
 
     </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-<script>
-const COLUMNS = [
-  'TrackingNumber','Submittedby','DateofSubmission','Status','Type','CustomerName','DocumentDetails','GeneralComments','phoneno','PaymentMode','TotalAmount','UaeDeliveryCharges','AdvancePaid','Balance','PassportNumber','SubmittedDocument1','SubmittedDocument2','SubmittedDocument3','OtherDocs','UAEATTESTNUMBER','DateProcess','Delivered','Submitted','TYPE','COUNTRY'
-];
-// readable labels
-const LABELS = {
-  TrackingNumber:'Tracking Number', Submittedby:'Submitted By', DateofSubmission:'Date of Submission', Status:'Status', Type:'Type', CustomerName:'Customer Name', DocumentDetails:'Document Details', GeneralComments:'General Comments', phoneno:'Phone No', PaymentMode:'Payment Mode', TotalAmount:'Total Amount', UaeDeliveryCharges:'UAE Delivery Charges', AdvancePaid:'Advance Paid', Balance:'Balance', PassportNumber:'Passport Number', SubmittedDocument1:'Submitted Document 1', SubmittedDocument2:'Submitted Document 2', SubmittedDocument3:'Submitted Document 3', OtherDocs:'Other Docs', UAEATTESTNUMBER:'UAE Attestation Number', DateProcess:'Date Process', Delivered:'Delivered', Submitted:'Submitted', TYPE:'TYPE', COUNTRY:'COUNTRY'
-};
+    <script>
+        const COLUMNS = [
+            'TrackingNumber', 'Submittedby', 'DateofSubmission', 'Status', 'Type', 'CustomerName', 'DocumentDetails', 'GeneralComments', 'phoneno', 'PaymentMode', 'TotalAmount', 'UaeDeliveryCharges', 'AdvancePaid', 'Balance', 'PassportNumber', 'SubmittedDocument1', 'SubmittedDocument2', 'SubmittedDocument3', 'OtherDocs', 'UAEATTESTNUMBER', 'DateProcess', 'Delivered', 'Submitted', 'TYPE', 'COUNTRY'
+        ];
+        // readable labels
+        const LABELS = {
+            TrackingNumber: 'Tracking Number', Submittedby: 'Submitted By', DateofSubmission: 'Date of Submission', Status: 'Status', Type: 'Type', CustomerName: 'Customer Name', DocumentDetails: 'Document Details', GeneralComments: 'General Comments', phoneno: 'Phone No', PaymentMode: 'Payment Mode', TotalAmount: 'Total Amount', UaeDeliveryCharges: 'UAE Delivery Charges', AdvancePaid: 'Advance Paid', Balance: 'Balance', PassportNumber: 'Passport Number', SubmittedDocument1: 'Submitted Document 1', SubmittedDocument2: 'Submitted Document 2', SubmittedDocument3: 'Submitted Document 3', OtherDocs: 'Other Docs', UAEATTESTNUMBER: 'UAE Attestation Number', DateProcess: 'Date Process', Delivered: 'Delivered', Submitted: 'Submitted', TYPE: 'TYPE', COUNTRY: 'COUNTRY'
+        };
 
-let rawData = [];
-let filteredData = [];
-let currentPage = 1; let pageSize = 10; let sortField = null; let sortDir = 1; // 1 asc, -1 desc
-let filters = {}; // { field: { method:'contains', value:'abc' } }
+        let rawData = [];
+        let filteredData = [];
+        let currentPage = 1; let pageSize = 10; let sortField = null; let sortDir = 1; // 1 asc, -1 desc
+        let filters = {}; // { field: { method:'contains', value:'abc' } }
 
-// build header row with filter icons
-function buildHeader() {
-  const header = document.getElementById('headerRow');
-  header.innerHTML = '';
-  COLUMNS.forEach(col => {
-    const th = document.createElement('th');
-    th.dataset.field = col;
-    th.className = 'text-start';
-    th.innerHTML = `<div class="header-cell"><div style="flex:1">${LABELS[col]}</div>
+        // build header row with filter icons
+        function buildHeader() {
+            const header = document.getElementById('headerRow');
+            header.innerHTML = '';
+            COLUMNS.forEach(col => {
+                const th = document.createElement('th');
+                th.dataset.field = col;
+                th.className = 'text-start';
+                th.innerHTML = `<div class="header-cell"><div style="flex:1">${LABELS[col]}</div>
       <div class="filter-icon" title="Filter" data-field="${col}">
         <!-- funnel icon (Option A) -->
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -531,46 +765,46 @@ function buildHeader() {
       </div>
     </div>`;
 
-    // sorting on header click
-    th.addEventListener('click', (e)=>{
-      if (e.target.closest('.filter-icon')) return; // ignore clicks on icon
-      const field = th.dataset.field;
-      if (sortField === field) sortDir *= -1; else { sortField = field; sortDir = 1; }
-      applyAll();
-    });
+                // sorting on header click
+                th.addEventListener('click', (e) => {
+                    if (e.target.closest('.filter-icon')) return; // ignore clicks on icon
+                    const field = th.dataset.field;
+                    if (sortField === field) sortDir *= -1; else { sortField = field; sortDir = 1; }
+                    applyAll();
+                });
 
-    // filter icon click
-    th.querySelector('.filter-icon').addEventListener('click', (ev)=>{
-      ev.stopPropagation(); openFilterPopup(ev.currentTarget, col);
-    });
+                // filter icon click
+                th.querySelector('.filter-icon').addEventListener('click', (ev) => {
+                    ev.stopPropagation(); openFilterPopup(ev.currentTarget, col);
+                });
 
-    header.appendChild(th);
-  });
+                header.appendChild(th);
+            });
 
 
-  const waHeader = document.createElement('th');
-waHeader.textContent = "WhatsApp";
-header.appendChild(waHeader);
-}
+            const waHeader = document.createElement('th');
+            waHeader.textContent = "WhatsApp";
+            header.appendChild(waHeader);
+        }
 
-// open popup next to the icon
-function openFilterPopup(iconEl, field) {
-  closeFilterPopup();
-  const rect = iconEl.getBoundingClientRect();
+        // open popup next to the icon
+        function openFilterPopup(iconEl, field) {
+            closeFilterPopup();
+            const rect = iconEl.getBoundingClientRect();
 
-  const popup = document.createElement('div');
-  popup.className = 'filter-popup';
-  popup.style.top = (window.scrollY + rect.bottom + 6) + 'px';
-// prevent off-screen right
-let left = rect.left;
-const popupWidth = 240; // width of filter popup
+            const popup = document.createElement('div');
+            popup.className = 'filter-popup';
+            popup.style.top = (window.scrollY + rect.bottom + 6) + 'px';
+            // prevent off-screen right
+            let left = rect.left;
+            const popupWidth = 240; // width of filter popup
 
-if (left + popupWidth > window.innerWidth) {
-    left = window.innerWidth - popupWidth - 10;  // push left by 10px margin
-}
+            if (left + popupWidth > window.innerWidth) {
+                left = window.innerWidth - popupWidth - 10;  // push left by 10px margin
+            }
 
-popup.style.left = left + "px";
-  popup.innerHTML = `
+            popup.style.left = left + "px";
+            popup.innerHTML = `
     <div class="small-muted">Filter by condition</div>
     <div style="margin-top:8px">
       <select id="f_method" class="form-select form-select-sm">
@@ -586,167 +820,169 @@ popup.style.left = left + "px";
       <button id="f_cancel" class="btn-cancel">Cancel</button>
     </div>
   `;
-  document.body.appendChild(popup);
+            document.body.appendChild(popup);
 
-  // set existing values if present
-  const existing = filters[field];
-  if (existing) {
-    popup.querySelector('#f_method').value = existing.method;
-    popup.querySelector('#f_value').value = existing.value;
-  }
+            // set existing values if present
+            const existing = filters[field];
+            if (existing) {
+                popup.querySelector('#f_method').value = existing.method;
+                popup.querySelector('#f_value').value = existing.value;
+            }
 
-  popup.querySelector('#f_apply').addEventListener('click', ()=>{
-    const method = popup.querySelector('#f_method').value;
-    const value = popup.querySelector('#f_value').value.trim();
-    if (value === '') { delete filters[field]; } else { filters[field] = { method, value }; }
-    closeFilterPopup(); applyAll();
-  });
-  popup.querySelector('#f_cancel').addEventListener('click', ()=>{ closeFilterPopup(); });
+            popup.querySelector('#f_apply').addEventListener('click', () => {
+                const method = popup.querySelector('#f_method').value;
+                const value = popup.querySelector('#f_value').value.trim();
+                if (value === '') { delete filters[field]; } else { filters[field] = { method, value }; }
+                closeFilterPopup(); applyAll();
+            });
+            popup.querySelector('#f_cancel').addEventListener('click', () => { closeFilterPopup(); });
 
-  // close on outside click
-  setTimeout(()=>{ window.addEventListener('click', outsideClick); }, 50);
-  function outsideClick(e){ if (!popup.contains(e.target) && !iconEl.contains(e.target)) { closeFilterPopup(); } }
-  popup._outside = outsideClick;
-  popup._field = field;
-}
-function closeFilterPopup(){ const p = document.querySelector('.filter-popup'); if (p){ window.removeEventListener('click', p._outside); p.remove(); } }
+            // close on outside click
+            setTimeout(() => { window.addEventListener('click', outsideClick); }, 50);
+            function outsideClick(e) { if (!popup.contains(e.target) && !iconEl.contains(e.target)) { closeFilterPopup(); } }
+            popup._outside = outsideClick;
+            popup._field = field;
+        }
+        function closeFilterPopup() { const p = document.querySelector('.filter-popup'); if (p) { window.removeEventListener('click', p._outside); p.remove(); } }
 
-function showLoader(show){ document.getElementById('loader').style.display = show ? 'flex' : 'none'; }
+        function showLoader(show) { document.getElementById('loader').style.display = show ? 'flex' : 'none'; }
 
-async function loadGridData(){
-  showLoader(true);
-    try {
-const response = await fetch(
-  "https://script.google.com/macros/s/AKfycbyke5S8QoMyHEBhrxu1zR-b7OgnM6M-4sKEo5z6q2nODuf_gzfIY-JYPDH-ExT8hjww/exec?action=getData"
-  
-);
+        async function loadGridData() {
+            showLoader(true);
+            try {
+                const response = await fetch(
+                    "https://script.google.com/macros/s/AKfycbyke5S8QoMyHEBhrxu1zR-b7OgnM6M-4sKEo5z6q2nODuf_gzfIY-JYPDH-ExT8hjww/exec?action=getData"
 
-
-    if (!response.ok)
-      throw new Error("Network error: " + response.status);
-
-    const json = await response.json(); // GET → Safe JSON
-
-    rawData = json;
-    currentPage = 1;
-    applyAll();
-  }catch(err){
-    console.error('', err);
-              showError('Failed!', 'Error loading data.', { autoCloseMs: 5000 });
-
-    rawData = [];
-    applyAll();
-  }finally{ showLoader(false); }
-}
-
-function applyAll(){
-  // filter
-  filteredData = rawData.filter(r => {
-    for (const f in filters){
-      const val = (r[f] ?? '').toString();
-      const method = filters[f].method; const target = filters[f].value.toString();
-      if (method === 'contains' && !val.toLowerCase().includes(target.toLowerCase())) return false;
-      if (method === 'equals' && val.toLowerCase() !== target.toLowerCase()) return false;
-      if (method === 'starts' && !val.toLowerCase().startsWith(target.toLowerCase())) return false;
-      if (method === 'ends' && !val.toLowerCase().endsWith(target.toLowerCase())) return false;
-    }
-    return true;
-  });
-
-  // sort
-  if (sortField){ filteredData.sort((a,b)=>{
-    const A = (a[sortField] ?? '').toString(); const B = (b[sortField] ?? '').toString();
-    return A.localeCompare(B, undefined, {numeric:true}) * sortDir;
-  }); }
-
-  renderTable();
-}
-
-// --- Add these helpers near top of your script ---
-function formatDateDisplay(value) {
-  if (value == null || value === "") return "";
-  const s = String(value).trim();
-
-  // already formatted like dd/mm/yyyy -> return as-is
-  if (/\d{1,2}\/\d{1,2}\/\d{4}/.test(s)) return s;
-
-  // ISO style with 'T' (e.g. 2025-04-01T18:30:00.000Z)
-  if (s.includes("T")) {
-    const dt = new Date(s);
-    if (isNaN(dt.getTime())) return s; // fallback if parsing fails
-    const dd = String(dt.getDate()).padStart(2, "0");
-    const mm = String(dt.getMonth() + 1).padStart(2, "0");
-    const yyyy = dt.getFullYear();
-    return `${dd}/${mm}/${yyyy}`;
-  }
-
-  // try Date parsing as a fallback (covers other formats)
-  const maybeDt = new Date(s);
-  if (!isNaN(maybeDt.getTime())) {
-    const dd = String(maybeDt.getDate()).padStart(2, "0");
-    const mm = String(maybeDt.getMonth() + 1).padStart(2, "0");
-    const yyyy = maybeDt.getFullYear();
-    return `${dd}/${mm}/${yyyy}`;
-  }
-
-  // otherwise return original value
-  return s;
-}
-
-function isDateColumn(colName){
-  if (!colName) return false;
-  const key = String(colName).toLowerCase().replace(/\s+/g,'');
-  // tweak list below to exactly match your real column key(s)
-  const dateKeys = [
-    'DateofSubmission',
-    'DateProcess'
-   
-  ];
-  // if you only want the single 'Date of Submission' column, remove others and keep only 'dateofsubmission'
-  if (dateKeys.includes(key)) return true;
-  // also treat generic names containing 'date' as date columns
-  if (key.includes('date')) return true;
-  return false;
-}
+                );
 
 
-function renderTable(){
-  const tbody = document.querySelector('#dataTable tbody');
-  tbody.innerHTML = '';
+                if (!response.ok)
+                    throw new Error("Network error: " + response.status);
 
-  pageSize = parseInt(document.getElementById('pageSize').value || '10');
-  const total = filteredData.length;
-  const pages = Math.max(1, Math.ceil(total / pageSize));
-  if (currentPage > pages) currentPage = pages;
-  const start = (currentPage - 1) * pageSize;
-  const end = start + pageSize;
-  const pageRows = filteredData.slice(start, end);
+                const json = await response.json(); // GET → Safe JSON
 
-  if (pageRows.length === 0){
-    document.getElementById('noRecords').style.display = 'block';
-    document.getElementById('dataTable').style.display = 'none';
-  } else {
-    document.getElementById('noRecords').style.display = 'none';
-    document.getElementById('dataTable').style.display = 'table';
-  }
+                rawData = json;
+                currentPage = 1;
+                applyAll();
+            } catch (err) {
+                console.error('', err);
+                showError('Failed!', 'Error loading data.', { autoCloseMs: 5000 });
 
-  pageRows.forEach(row => {
-    const tr = document.createElement('tr');
+                rawData = [];
+                applyAll();
+            } finally { showLoader(false); }
+        }
 
-    // build each cell but format date columns
-    const tds = COLUMNS.map(c => {
-      let cellVal = row[c] ?? '';
-      if (isDateColumn(c)) {
-        cellVal = formatDateDisplay(cellVal);
-      }
-        // 🔥 If this is the tracking number column → make clickable
-  if (c === "TrackingNumber") {
-    return `<td class="track-cell" data-track="${cellVal}" style="color:blue; cursor:pointer; text-decoration:underline;">
+        function applyAll() {
+            // filter
+            filteredData = rawData.filter(r => {
+                for (const f in filters) {
+                    const val = (r[f] ?? '').toString();
+                    const method = filters[f].method; const target = filters[f].value.toString();
+                    if (method === 'contains' && !val.toLowerCase().includes(target.toLowerCase())) return false;
+                    if (method === 'equals' && val.toLowerCase() !== target.toLowerCase()) return false;
+                    if (method === 'starts' && !val.toLowerCase().startsWith(target.toLowerCase())) return false;
+                    if (method === 'ends' && !val.toLowerCase().endsWith(target.toLowerCase())) return false;
+                }
+                return true;
+            });
+
+            // sort
+            if (sortField) {
+                filteredData.sort((a, b) => {
+                    const A = (a[sortField] ?? '').toString(); const B = (b[sortField] ?? '').toString();
+                    return A.localeCompare(B, undefined, { numeric: true }) * sortDir;
+                });
+            }
+
+            renderTable();
+        }
+
+        // --- Add these helpers near top of your script ---
+        function formatDateDisplay(value) {
+            if (value == null || value === "") return "";
+            const s = String(value).trim();
+
+            // already formatted like dd/mm/yyyy -> return as-is
+            if (/\d{1,2}\/\d{1,2}\/\d{4}/.test(s)) return s;
+
+            // ISO style with 'T' (e.g. 2025-04-01T18:30:00.000Z)
+            if (s.includes("T")) {
+                const dt = new Date(s);
+                if (isNaN(dt.getTime())) return s; // fallback if parsing fails
+                const dd = String(dt.getDate()).padStart(2, "0");
+                const mm = String(dt.getMonth() + 1).padStart(2, "0");
+                const yyyy = dt.getFullYear();
+                return `${dd}/${mm}/${yyyy}`;
+            }
+
+            // try Date parsing as a fallback (covers other formats)
+            const maybeDt = new Date(s);
+            if (!isNaN(maybeDt.getTime())) {
+                const dd = String(maybeDt.getDate()).padStart(2, "0");
+                const mm = String(maybeDt.getMonth() + 1).padStart(2, "0");
+                const yyyy = maybeDt.getFullYear();
+                return `${dd}/${mm}/${yyyy}`;
+            }
+
+            // otherwise return original value
+            return s;
+        }
+
+        function isDateColumn(colName) {
+            if (!colName) return false;
+            const key = String(colName).toLowerCase().replace(/\s+/g, '');
+            // tweak list below to exactly match your real column key(s)
+            const dateKeys = [
+                'DateofSubmission',
+                'DateProcess'
+
+            ];
+            // if you only want the single 'Date of Submission' column, remove others and keep only 'dateofsubmission'
+            if (dateKeys.includes(key)) return true;
+            // also treat generic names containing 'date' as date columns
+            if (key.includes('date')) return true;
+            return false;
+        }
+
+
+        function renderTable() {
+            const tbody = document.querySelector('#dataTable tbody');
+            tbody.innerHTML = '';
+
+            pageSize = parseInt(document.getElementById('pageSize').value || '10');
+            const total = filteredData.length;
+            const pages = Math.max(1, Math.ceil(total / pageSize));
+            if (currentPage > pages) currentPage = pages;
+            const start = (currentPage - 1) * pageSize;
+            const end = start + pageSize;
+            const pageRows = filteredData.slice(start, end);
+
+            if (pageRows.length === 0) {
+                document.getElementById('noRecords').style.display = 'block';
+                document.getElementById('dataTable').style.display = 'none';
+            } else {
+                document.getElementById('noRecords').style.display = 'none';
+                document.getElementById('dataTable').style.display = 'table';
+            }
+
+            pageRows.forEach(row => {
+                const tr = document.createElement('tr');
+
+                // build each cell but format date columns
+                const tds = COLUMNS.map(c => {
+                    let cellVal = row[c] ?? '';
+                    if (isDateColumn(c)) {
+                        cellVal = formatDateDisplay(cellVal);
+                    }
+                    // 🔥 If this is the tracking number column → make clickable
+                    if (c === "TrackingNumber") {
+                        return `<td class="track-cell" data-track="${cellVal}" style="color:blue; cursor:pointer; text-decoration:underline;">
               ${escapeHtml(cellVal)}
             </td>`;
-  }
-   if (c === "UAEATTESTNUMBER") {
-    return `
+                    }
+                    if (c === "UAEATTESTNUMBER") {
+                        return `
     <td class="track-cell uae-track" style="color:blue; cursor:pointer; text-decoration:underline;">
         <span class="uae-tooltip">
             ${escapeHtml(cellVal)}
@@ -756,15 +992,15 @@ function renderTable(){
             </span>
         </span>
     </td>`;
-}
+                    }
 
 
 
-      return `<td>${escapeHtml(cellVal)}</td>`;
-    }).join('');
+                    return `<td>${escapeHtml(cellVal)}</td>`;
+                }).join('');
 
-const whatsappMessage =
-`*PICS DOCUMENT STATUS UPDATE*
+                const whatsappMessage =
+                    `*PICS DOCUMENT STATUS UPDATE*
 
 Customer : ${row.CustomerName || ''}
 
@@ -783,457 +1019,458 @@ Phone : +91 8369820334
 Website : https://picsattestation.in
 ------------------------`;
 
-const phone = (row.phoneno || '')
-    .toString()
-    .replace(/\D/g, ''); // remove spaces, +, -, etc.
+                const phone = (row.phoneno || '')
+                    .toString()
+                    .replace(/\D/g, ''); // remove spaces, +, -, etc.
 
-const whatsappLink =
-`https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`;
+                const whatsappLink =
+                    `https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`;
 
-tr.innerHTML = tds + `
+                tr.innerHTML = tds + `
 <td style="text-align:center;">
    <button class="whatsapp-btn"
         onclick="window.open('${whatsappLink}','_blank')">
     <i class="fa-brands fa-whatsapp"></i> WhatsApp
 </button>
 </td>
-`;    tbody.appendChild(tr);
-  });
+`; tbody.appendChild(tr);
+            });
 
-  document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${pages} — ${total} records`;
-  renderPageNumbers(pages);
-  document.getElementById('prevPage').classList.toggle('disabled', currentPage === 1);
-  document.getElementById('nextPage').classList.toggle('disabled', currentPage === pages);
-}
+            document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${pages} — ${total} records`;
+            renderPageNumbers(pages);
+            document.getElementById('prevPage').classList.toggle('disabled', currentPage === 1);
+            document.getElementById('nextPage').classList.toggle('disabled', currentPage === pages);
+        }
 
-// Attach click event to tracking number cells
-const tbody = document.querySelector('#dataTable tbody');
+        // Attach click event to tracking number cells
+        const tbody = document.querySelector('#dataTable tbody');
 
-// Event delegation — runs even after re-rendering rows
-tbody.addEventListener('click', function (e) {
-  const td = e.target.closest('.track-cell');
-  if (!td) return;
+        // Event delegation — runs even after re-rendering rows
+        tbody.addEventListener('click', function (e) {
+            const td = e.target.closest('.track-cell');
+            if (!td) return;
 
-  const num = td.getAttribute('data-track') || td.textContent.trim();
+            const num = td.getAttribute('data-track') || td.textContent.trim();
 
-  // Redirect to your status report page
-  // use window.open(..., '_blank') to open new tab
-
-
-  if (td.classList.contains("uae-track")) {
-        console.log("UAE clicked");
-
-    // 👉 Put your different link here
-   navigator.clipboard.writeText(num);
-
-window.open("https://verify.mofa.gov.ae/#/", "_blank");
+            // Redirect to your status report page
+            // use window.open(..., '_blank') to open new tab
 
 
-  } else {
+            if (td.classList.contains("uae-track")) {
+                console.log("UAE clicked");
 
-window.location.href = `../statusreport.html?track=${encodeURIComponent(num)}`;
-  }
-});
+                // 👉 Put your different link here
+                navigator.clipboard.writeText(num);
 
-
-function goToInsert() {
-    window.location.href = "Insert_Admin.html";
-}
-function goToModify() {
-    window.location.href = "ModifyData_Admin.html";
-}
+                window.open("https://verify.mofa.gov.ae/#/", "_blank");
 
 
-document.getElementById("firstPage").addEventListener("click", () => {
-    currentPage = 1;
-    renderTable();
-});
+            } else {
 
-document.getElementById("lastPage").addEventListener("click", () => {
-    const total = filteredData.length;
-    const pages = Math.max(1, Math.ceil(total / pageSize));
-    currentPage = pages;
-    renderTable();
-});
+                window.location.href = `../statusreport.html?track=${encodeURIComponent(num)}`;
+            }
+        });
 
 
-function escapeHtml(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
-
-// pagination handlers
-document.getElementById('prevPage').addEventListener('click', ()=>{ if (currentPage>1){ currentPage--; renderTable(); } });
-document.getElementById('nextPage').addEventListener('click', ()=>{ const total = filteredData.length; const pages = Math.max(1, Math.ceil(total/pageSize)); if (currentPage<pages){ currentPage++; renderTable(); } });
-document.getElementById('pageSize').addEventListener('change', ()=>{ currentPage=1; renderTable(); });
-
-document.getElementById("resetFiltersToggle").addEventListener("change", function () {
-    if (this.checked) {
-
-        // CLEAR FILTERS
-        filters = {};
-
-        // RESET SORTING
-        sortField = null;
-        sortDir = 1;
-
-        // RESET PAGE
-        currentPage = 1;
-
-        // REFRESH TABLE
-        applyAll();
-
-        // FLASH EFFECT
-        const grid = document.querySelector(".grid-wrapper");
-        grid.classList.add("grid-reset-flash");
-
-        setTimeout(() => {
-            grid.classList.remove("grid-reset-flash");
-        }, 500);
-
-        // delay before turning OFF toggle (so user sees switch ON)
-        setTimeout(() => {
-            this.checked = false;
-        }, 400);
-    }
-});
+        function goToInsert() {
+            window.location.href = "Insert_Admin.html";
+        }
+        function goToModify() {
+            window.location.href = "ModifyData_Admin.html";
+        }
 
 
-
-function renderPageNumbers(totalPages) {
-    const container = document.getElementById("pageNumbers");
-    container.innerHTML = "";
-
-    function makeBtn(num, active = false) {
-        const btn = document.createElement("button");
-        btn.textContent = num;
-        if (active) btn.classList.add("active");
-        btn.addEventListener("click", () => {
-            currentPage = num;
+        document.getElementById("firstPage").addEventListener("click", () => {
+            currentPage = 1;
             renderTable();
         });
-        container.appendChild(btn);
-    }
 
-    const maxVisible = 5;
-
-    if (totalPages <= maxVisible) {
-        // small number of pages → show all
-        for (let i = 1; i <= totalPages; i++) {
-            makeBtn(i, i === currentPage);
-        }
-    } else {
-        // many pages → add ellipsis
-        let start = Math.max(1, currentPage - 2);
-        let end = Math.min(totalPages, currentPage + 2);
-
-        if (start > 1) {
-            makeBtn(1, currentPage === 1);
-            container.appendChild(makeEllipsis());
-        }
-
-        for (let i = start; i <= end; i++) {
-            makeBtn(i, i === currentPage);
-        }
-
-        if (end < totalPages) {
-            container.appendChild(makeEllipsis());
-            makeBtn(totalPages, currentPage === totalPages);
-        }
-    }
-}
+        document.getElementById("lastPage").addEventListener("click", () => {
+            const total = filteredData.length;
+            const pages = Math.max(1, Math.ceil(total / pageSize));
+            currentPage = pages;
+            renderTable();
+        });
 
 
+        function escapeHtml(s) { return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
 
-function makeEllipsis() {
-    const span = document.createElement("span");
-    span.className = "page-ellipsis";
-    span.textContent = "...";
-    return span;
-}
+        // pagination handlers
+        document.getElementById('prevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable(); } });
+        document.getElementById('nextPage').addEventListener('click', () => { const total = filteredData.length; const pages = Math.max(1, Math.ceil(total / pageSize)); if (currentPage < pages) { currentPage++; renderTable(); } });
+        document.getElementById('pageSize').addEventListener('change', () => { currentPage = 1; renderTable(); });
 
-function goBack(){ window.location.href = 'Dashboard_Admin.html'; }
+        document.getElementById("resetFiltersToggle").addEventListener("change", function () {
+            if (this.checked) {
+
+                // CLEAR FILTERS
+                filters = {};
+
+                // RESET SORTING
+                sortField = null;
+                sortDir = 1;
+
+                // RESET PAGE
+                currentPage = 1;
+
+                // REFRESH TABLE
+                applyAll();
+
+                // FLASH EFFECT
+                const grid = document.querySelector(".grid-wrapper");
+                grid.classList.add("grid-reset-flash");
+
+                setTimeout(() => {
+                    grid.classList.remove("grid-reset-flash");
+                }, 500);
+
+                // delay before turning OFF toggle (so user sees switch ON)
+                setTimeout(() => {
+                    this.checked = false;
+                }, 400);
+            }
+        });
 
 
-async function downloadGridPDF(exportAll = true) {
-    if (!filteredData || filteredData.length === 0) {
-        //alert("No rows to export. Apply filters or wait until data loads.");
-          showError('Failed!', 'No rows to export. Apply filters or wait until data loads.', { autoCloseMs: 5000 });
 
-        return;
-    }
+        function renderPageNumbers(totalPages) {
+            const container = document.getElementById("pageNumbers");
+            container.innerHTML = "";
 
-    // choose rows: all filtered rows or only the current visible page
-    let rowsToExport;
-    if (exportAll) {
-        rowsToExport = filteredData.slice(); // clone of all filtered rows
-    } else {
-        const ps = parseInt(document.getElementById('pageSize').value || '10');
-        const total = filteredData.length;
-        const pages = Math.max(1, Math.ceil(total / ps));
-        const curPage = Math.min(Math.max(1, currentPage), pages);
-        const start = (curPage - 1) * ps;
-        const end = start + ps;
-        rowsToExport = filteredData.slice(start, end);
-    }
+            function makeBtn(num, active = false) {
+                const btn = document.createElement("button");
+                btn.textContent = num;
+                if (active) btn.classList.add("active");
+                btn.addEventListener("click", () => {
+                    currentPage = num;
+                    renderTable();
+                });
+                container.appendChild(btn);
+            }
 
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF("l", "mm", "a4"); // landscape for 6 columns
+            const maxVisible = 5;
 
-    // Optional header image (safe try/catch)
-    try {
-        const headerImg = new Image();
-        headerImg.src = "images/header.jpg";
-        doc.addImage(headerImg, "PNG", 10, 10, 277, 35);
-    } catch (e) { /* ignore missing header */ }
+            if (totalPages <= maxVisible) {
+                // small number of pages → show all
+                for (let i = 1; i <= totalPages; i++) {
+                    makeBtn(i, i === currentPage);
+                }
+            } else {
+                // many pages → add ellipsis
+                let start = Math.max(1, currentPage - 2);
+                let end = Math.min(totalPages, currentPage + 2);
 
-    // Title
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(14);
-    doc.text("Document Status PICS", 148, 55, { align: "center" });
+                if (start > 1) {
+                    makeBtn(1, currentPage === 1);
+                    container.appendChild(makeEllipsis());
+                }
 
-    // Column x-positions (landscape A4: 10mm left margin, 287mm right edge)
-    // Dividers at: 58, 98, 160, 205, 240
-    const COL_X = { track: 12, date: 60, name: 100, country: 162, type: 207, deliver: 242 };
-    const DIV_X = [58, 98, 160, 205, 240];
-    const TABLE_W = 277; // 287 - 10
+                for (let i = start; i <= end; i++) {
+                    makeBtn(i, i === currentPage);
+                }
 
-    // truncate text to fit maxWidth (mm), appending "..." if cut
-    function fitText(text, maxWidth) {
-        const s = String(text);
-        if (doc.getTextWidth(s) <= maxWidth) return s;
-        let t = s;
-        while (t.length > 0 && doc.getTextWidth(t + "...") > maxWidth) {
-            t = t.slice(0, -1);
-        }
-        return t + "...";
-    }
-
-    // function to draw table header (reused on each new PDF page)
-    function drawTableHeader(yStart) {
-        doc.setFillColor(238, 242, 255);
-        doc.setDrawColor(180, 180, 180);
-        doc.setLineWidth(0.3);
-        doc.rect(10, yStart, TABLE_W, 12, "F");
-        DIV_X.forEach(x => doc.line(x, yStart, x, yStart + 12));
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(10);
-        doc.setTextColor(99, 102, 241);
-        doc.text("Tracking No.", COL_X.track, yStart + 8);
-        doc.text("Date of Submission", COL_X.date, yStart + 8);
-        doc.text("Customer Name", COL_X.name, yStart + 8);
-        doc.text("Country", COL_X.country, yStart + 8);
-        doc.text("Type", COL_X.type, yStart + 8);
-        doc.text("Delivered", COL_X.deliver, yStart + 8);
-        doc.setTextColor(0, 0, 0);
-        return yStart + 16;
-    }
-
-    // start position for rows (below title & header)
-    let y = 85;
-    y = drawTableHeader(y - 16);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    doc.setLineWidth(0.4);
-    doc.setDrawColor(60, 60, 60);
-
-    // iterate all rowsToExport
-    for (let i = 0; i < rowsToExport.length; i++) {
-        const row = rowsToExport[i];
-
-        // Normalize/format date
-        let d = (row.DateofSubmission ?? "").toString();
-        if (d && d.includes("T")) {
-            const dt = new Date(d);
-            const dd = String(dt.getDate()).padStart(2, "0");
-            const mm = String(dt.getMonth() + 1).padStart(2, "0");
-            const yyyy = dt.getFullYear();
-            d = `${dd}/${mm}/${yyyy}`;
+                if (end < totalPages) {
+                    container.appendChild(makeEllipsis());
+                    makeBtn(totalPages, currentPage === totalPages);
+                }
+            }
         }
 
-        const nameText = (row.CustomerName ?? "").toString();
-        const nameLines = doc.splitTextToSize(nameText, 58);
-        const rowHeight = Math.max(10, nameLines.length * 6);
 
-        // page break check (landscape A4 usable height ~190mm)
-        if (y + rowHeight + 10 > 200) {
-            doc.addPage();
-            y = 20;
-            y = drawTableHeader(y);
+
+        function makeEllipsis() {
+            const span = document.createElement("span");
+            span.className = "page-ellipsis";
+            span.textContent = "...";
+            return span;
         }
 
-        // draw box and vertical separators for this row
-        doc.rect(10, y, TABLE_W, rowHeight);
-        DIV_X.forEach(x => doc.line(x, y, x, y + rowHeight));
+        function goBack() { window.location.href = 'Dashboard_Admin.html'; }
 
-        // text content inside columns (fitText prevents overflow into adjacent columns)
-        doc.text(fitText(row.TrackingNumber ?? "", 44), COL_X.track, y + 7);
-        doc.text(fitText(d, 36), COL_X.date, y + 7);
-        doc.text(nameLines, COL_X.name, y + 7);
-        doc.text(fitText(row.COUNTRY ?? "", 41), COL_X.country, y + 7);
-        doc.text(fitText(row.Type ?? "", 30), COL_X.type, y + 7);
-        doc.text(fitText(row.Delivered ?? "", 43), COL_X.deliver, y + 7);
 
-        y += rowHeight + 2;
-    }
+        async function downloadGridPDF(exportAll = true) {
+            if (!filteredData || filteredData.length === 0) {
+                //alert("No rows to export. Apply filters or wait until data loads.");
+                showError('Failed!', 'No rows to export. Apply filters or wait until data loads.', { autoCloseMs: 5000 });
 
-    // optional: add page numbers
-    const pageCount = doc.getNumberOfPages();
-    for (let p = 1; p <= pageCount; p++) {
-        doc.setPage(p);
-        doc.setFontSize(9);
-        doc.text(`Page ${p} of ${pageCount}`, 105, 292, { align: "center" });
-    }
+                return;
+            }
 
-    // save file with date stamp
-    const now = new Date();
-    const dd = String(now.getDate()).padStart(2, '0');
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const yyyy = now.getFullYear();
-    const today = `${dd}-${mm}-${yyyy}`;
+            // choose rows: all filtered rows or only the current visible page
+            let rowsToExport;
+            if (exportAll) {
+                rowsToExport = filteredData.slice(); // clone of all filtered rows
+            } else {
+                const ps = parseInt(document.getElementById('pageSize').value || '10');
+                const total = filteredData.length;
+                const pages = Math.max(1, Math.ceil(total / ps));
+                const curPage = Math.min(Math.max(1, currentPage), pages);
+                const start = (curPage - 1) * ps;
+                const end = start + ps;
+                rowsToExport = filteredData.slice(start, end);
+            }
 
-    doc.save(`DocumentStatusPICS_${today}.pdf`);
-}
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF("l", "mm", "a4"); // landscape for 6 columns
 
-document.getElementById("btnDownloadPDF")
-        .addEventListener("click", downloadGridPDF);
+            // Optional header image (safe try/catch)
+            try {
+                const headerImg = new Image();
+                headerImg.src = "images/header.jpg";
+                doc.addImage(headerImg, "PNG", 10, 10, 277, 35);
+            } catch (e) { /* ignore missing header */ }
 
-async function downloadAmountPDF(exportAll = true) {
-    if (!filteredData || filteredData.length === 0) {
-        showError('Failed!', 'No rows to export. Apply filters or wait until data loads.', { autoCloseMs: 5000 });
-        return;
-    }
+            // Title
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(14);
+            doc.text("Document Status PICS", 148, 55, { align: "center" });
 
-    let rowsToExport;
-    if (exportAll) {
-        rowsToExport = filteredData.slice();
-    } else {
-        const ps = parseInt(document.getElementById('pageSize').value || '10');
-        const total = filteredData.length;
-        const pages = Math.max(1, Math.ceil(total / ps));
-        const curPage = Math.min(Math.max(1, currentPage), pages);
-        const start = (curPage - 1) * ps;
-        const end = start + ps;
-        rowsToExport = filteredData.slice(start, end);
-    }
+            // Column x-positions (landscape A4: 10mm left margin, 287mm right edge)
+            // Dividers at: 58, 98, 160, 205, 240
+            const COL_X = { track: 12, date: 60, name: 100, country: 162, type: 207, deliver: 242 };
+            const DIV_X = [58, 98, 160, 205, 240];
+            const TABLE_W = 277; // 287 - 10
 
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF("l", "mm", "a4");
+            // truncate text to fit maxWidth (mm), appending "..." if cut
+            function fitText(text, maxWidth) {
+                const s = String(text);
+                if (doc.getTextWidth(s) <= maxWidth) return s;
+                let t = s;
+                while (t.length > 0 && doc.getTextWidth(t + "...") > maxWidth) {
+                    t = t.slice(0, -1);
+                }
+                return t + "...";
+            }
 
-    try {
-        const headerImg = new Image();
-        headerImg.src = "images/header.jpg";
-        doc.addImage(headerImg, "PNG", 10, 10, 277, 35);
-    } catch (e) { /* ignore missing header */ }
+            // function to draw table header (reused on each new PDF page)
+            function drawTableHeader(yStart) {
+                doc.setFillColor(238, 242, 255);
+                doc.setDrawColor(180, 180, 180);
+                doc.setLineWidth(0.3);
+                doc.rect(10, yStart, TABLE_W, 12, "F");
+                DIV_X.forEach(x => doc.line(x, yStart, x, yStart + 12));
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(10);
+                doc.setTextColor(99, 102, 241);
+                doc.text("Tracking No.", COL_X.track, yStart + 8);
+                doc.text("Date of Submission", COL_X.date, yStart + 8);
+                doc.text("Customer Name", COL_X.name, yStart + 8);
+                doc.text("Country", COL_X.country, yStart + 8);
+                doc.text("Type", COL_X.type, yStart + 8);
+                doc.text("Delivered", COL_X.deliver, yStart + 8);
+                doc.setTextColor(0, 0, 0);
+                return yStart + 16;
+            }
 
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(14);
-    doc.text("Document Status PICS", 148, 55, { align: "center" });
+            // start position for rows (below title & header)
+            let y = 85;
+            y = drawTableHeader(y - 16);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9);
+            doc.setLineWidth(0.4);
+            doc.setDrawColor(60, 60, 60);
 
-    // 9-column layout (landscape A4, x=10..287, usable 277mm)
-    // Dividers at: 45, 77, 122, 150, 175, 200, 222, 252
-    const AMT_COL_X = { track:12, date:47, name:79, country:124, type:152, total:177, balance:202, phone:224, deliver:254 };
-    const AMT_DIV_X = [45, 77, 122, 150, 175, 200, 222, 252];
-    const AMT_TABLE_W = 277;
+            // iterate all rowsToExport
+            for (let i = 0; i < rowsToExport.length; i++) {
+                const row = rowsToExport[i];
 
-    function fitTextAmt(text, maxWidth) {
-        const s = String(text);
-        if (doc.getTextWidth(s) <= maxWidth) return s;
-        let t = s;
-        while (t.length > 0 && doc.getTextWidth(t + "...") > maxWidth) t = t.slice(0, -1);
-        return t + "...";
-    }
+                // Normalize/format date
+                let d = (row.DateofSubmission ?? "").toString();
+                if (d && d.includes("T")) {
+                    const dt = new Date(d);
+                    const dd = String(dt.getDate()).padStart(2, "0");
+                    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+                    const yyyy = dt.getFullYear();
+                    d = `${dd}/${mm}/${yyyy}`;
+                }
 
-    function drawAmtHeader(yStart) {
-        doc.setFillColor(238, 242, 255);
-        doc.setDrawColor(180, 180, 180);
-        doc.setLineWidth(0.3);
-        doc.rect(10, yStart, AMT_TABLE_W, 12, "F");
-        AMT_DIV_X.forEach(x => doc.line(x, yStart, x, yStart + 12));
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(8);
-        doc.setTextColor(99, 102, 241);
-        doc.text("Tracking No.", AMT_COL_X.track, yStart + 8);
-        doc.text("Date of Sub.", AMT_COL_X.date, yStart + 8);
-        doc.text("Customer Name", AMT_COL_X.name, yStart + 8);
-        doc.text("Country", AMT_COL_X.country, yStart + 8);
-        doc.text("Type", AMT_COL_X.type, yStart + 8);
-        doc.text("Total Amt", AMT_COL_X.total, yStart + 8);
-        doc.text("Balance", AMT_COL_X.balance, yStart + 8);
-        doc.text("Phone No.", AMT_COL_X.phone, yStart + 8);
-        doc.text("Delivered", AMT_COL_X.deliver, yStart + 8);
-        doc.setTextColor(0, 0, 0);
-        return yStart + 16;
-    }
+                const nameText = (row.CustomerName ?? "").toString();
+                const nameLines = doc.splitTextToSize(nameText, 58);
+                const rowHeight = Math.max(10, nameLines.length * 6);
 
-    let y = 85;
-    y = drawAmtHeader(y - 16);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setLineWidth(0.4);
-    doc.setDrawColor(60, 60, 60);
+                // page break check (landscape A4 usable height ~190mm)
+                if (y + rowHeight + 10 > 200) {
+                    doc.addPage();
+                    y = 20;
+                    y = drawTableHeader(y);
+                }
 
-    for (let i = 0; i < rowsToExport.length; i++) {
-        const row = rowsToExport[i];
+                // draw box and vertical separators for this row
+                doc.rect(10, y, TABLE_W, rowHeight);
+                DIV_X.forEach(x => doc.line(x, y, x, y + rowHeight));
 
-        let d = (row.DateofSubmission ?? "").toString();
-        if (d && d.includes("T")) {
-            const dt = new Date(d);
-            const dd = String(dt.getDate()).padStart(2, "0");
-            const mm = String(dt.getMonth() + 1).padStart(2, "0");
-            const yyyy = dt.getFullYear();
-            d = `${dd}/${mm}/${yyyy}`;
+                // text content inside columns (fitText prevents overflow into adjacent columns)
+                doc.text(fitText(row.TrackingNumber ?? "", 44), COL_X.track, y + 7);
+                doc.text(fitText(d, 36), COL_X.date, y + 7);
+                doc.text(nameLines, COL_X.name, y + 7);
+                doc.text(fitText(row.COUNTRY ?? "", 41), COL_X.country, y + 7);
+                doc.text(fitText(row.Type ?? "", 30), COL_X.type, y + 7);
+                doc.text(fitText(row.Delivered ?? "", 43), COL_X.deliver, y + 7);
+
+                y += rowHeight + 2;
+            }
+
+            // optional: add page numbers
+            const pageCount = doc.getNumberOfPages();
+            for (let p = 1; p <= pageCount; p++) {
+                doc.setPage(p);
+                doc.setFontSize(9);
+                doc.text(`Page ${p} of ${pageCount}`, 105, 292, { align: "center" });
+            }
+
+            // save file with date stamp
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            const today = `${dd}-${mm}-${yyyy}`;
+
+            doc.save(`DocumentStatusPICS_${today}.pdf`);
         }
 
-        const nameLines = doc.splitTextToSize((row.CustomerName ?? "").toString(), 41);
-        const rowHeight = Math.max(10, nameLines.length * 5.5);
+        document.getElementById("btnDownloadPDF")
+            .addEventListener("click", downloadGridPDF);
 
-        if (y + rowHeight + 10 > 200) {
-            doc.addPage();
-            y = 20;
-            y = drawAmtHeader(y);
+        async function downloadAmountPDF(exportAll = true) {
+            if (!filteredData || filteredData.length === 0) {
+                showError('Failed!', 'No rows to export. Apply filters or wait until data loads.', { autoCloseMs: 5000 });
+                return;
+            }
+
+            let rowsToExport;
+            if (exportAll) {
+                rowsToExport = filteredData.slice();
+            } else {
+                const ps = parseInt(document.getElementById('pageSize').value || '10');
+                const total = filteredData.length;
+                const pages = Math.max(1, Math.ceil(total / ps));
+                const curPage = Math.min(Math.max(1, currentPage), pages);
+                const start = (curPage - 1) * ps;
+                const end = start + ps;
+                rowsToExport = filteredData.slice(start, end);
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF("l", "mm", "a4");
+
+            try {
+                const headerImg = new Image();
+                headerImg.src = "images/header.jpg";
+                doc.addImage(headerImg, "PNG", 10, 10, 277, 35);
+            } catch (e) { /* ignore missing header */ }
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(14);
+            doc.text("Document Status PICS", 148, 55, { align: "center" });
+
+            // 9-column layout (landscape A4, x=10..287, usable 277mm)
+            // Dividers at: 45, 77, 122, 150, 175, 200, 222, 252
+            const AMT_COL_X = { track: 12, date: 47, name: 79, country: 124, type: 152, total: 177, balance: 202, phone: 224, deliver: 254 };
+            const AMT_DIV_X = [45, 77, 122, 150, 175, 200, 222, 252];
+            const AMT_TABLE_W = 277;
+
+            function fitTextAmt(text, maxWidth) {
+                const s = String(text);
+                if (doc.getTextWidth(s) <= maxWidth) return s;
+                let t = s;
+                while (t.length > 0 && doc.getTextWidth(t + "...") > maxWidth) t = t.slice(0, -1);
+                return t + "...";
+            }
+
+            function drawAmtHeader(yStart) {
+                doc.setFillColor(238, 242, 255);
+                doc.setDrawColor(180, 180, 180);
+                doc.setLineWidth(0.3);
+                doc.rect(10, yStart, AMT_TABLE_W, 12, "F");
+                AMT_DIV_X.forEach(x => doc.line(x, yStart, x, yStart + 12));
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8);
+                doc.setTextColor(99, 102, 241);
+                doc.text("Tracking No.", AMT_COL_X.track, yStart + 8);
+                doc.text("Date of Sub.", AMT_COL_X.date, yStart + 8);
+                doc.text("Customer Name", AMT_COL_X.name, yStart + 8);
+                doc.text("Country", AMT_COL_X.country, yStart + 8);
+                doc.text("Type", AMT_COL_X.type, yStart + 8);
+                doc.text("Total Amt", AMT_COL_X.total, yStart + 8);
+                doc.text("Balance", AMT_COL_X.balance, yStart + 8);
+                doc.text("Phone No.", AMT_COL_X.phone, yStart + 8);
+                doc.text("Delivered", AMT_COL_X.deliver, yStart + 8);
+                doc.setTextColor(0, 0, 0);
+                return yStart + 16;
+            }
+
+            let y = 85;
+            y = drawAmtHeader(y - 16);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8);
+            doc.setLineWidth(0.4);
+            doc.setDrawColor(60, 60, 60);
+
+            for (let i = 0; i < rowsToExport.length; i++) {
+                const row = rowsToExport[i];
+
+                let d = (row.DateofSubmission ?? "").toString();
+                if (d && d.includes("T")) {
+                    const dt = new Date(d);
+                    const dd = String(dt.getDate()).padStart(2, "0");
+                    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+                    const yyyy = dt.getFullYear();
+                    d = `${dd}/${mm}/${yyyy}`;
+                }
+
+                const nameLines = doc.splitTextToSize((row.CustomerName ?? "").toString(), 41);
+                const rowHeight = Math.max(10, nameLines.length * 5.5);
+
+                if (y + rowHeight + 10 > 200) {
+                    doc.addPage();
+                    y = 20;
+                    y = drawAmtHeader(y);
+                }
+
+                doc.rect(10, y, AMT_TABLE_W, rowHeight);
+                AMT_DIV_X.forEach(x => doc.line(x, y, x, y + rowHeight));
+
+                doc.text(fitTextAmt(row.TrackingNumber ?? "", 31), AMT_COL_X.track, y + 7);
+                doc.text(fitTextAmt(d, 28), AMT_COL_X.date, y + 7);
+                doc.text(nameLines, AMT_COL_X.name, y + 7);
+                doc.text(fitTextAmt(row.COUNTRY ?? "", 24), AMT_COL_X.country, y + 7);
+                doc.text(fitTextAmt(row.Type ?? "", 21), AMT_COL_X.type, y + 7);
+                doc.text(fitTextAmt(row.TotalAmount ?? "", 21), AMT_COL_X.total, y + 7);
+                doc.text(fitTextAmt(row.Balance ?? "", 18), AMT_COL_X.balance, y + 7);
+                doc.text(fitTextAmt(row.phoneno ?? "", 26), AMT_COL_X.phone, y + 7);
+                doc.text(fitTextAmt(row.Delivered ?? "", 31), AMT_COL_X.deliver, y + 7);
+
+                y += rowHeight + 2;
+            }
+
+            const pageCount = doc.getNumberOfPages();
+            for (let p = 1; p <= pageCount; p++) {
+                doc.setPage(p);
+                doc.setFontSize(9);
+                doc.text(`Page ${p} of ${pageCount}`, 148, 205, { align: "center" });
+            }
+
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            const today = `${dd}-${mm}-${yyyy}`;
+
+            doc.save(`AmountStatusPICS_${today}.pdf`);
         }
 
-        doc.rect(10, y, AMT_TABLE_W, rowHeight);
-        AMT_DIV_X.forEach(x => doc.line(x, y, x, y + rowHeight));
-
-        doc.text(fitTextAmt(row.TrackingNumber ?? "", 31), AMT_COL_X.track, y + 7);
-        doc.text(fitTextAmt(d, 28), AMT_COL_X.date, y + 7);
-        doc.text(nameLines, AMT_COL_X.name, y + 7);
-        doc.text(fitTextAmt(row.COUNTRY ?? "", 24), AMT_COL_X.country, y + 7);
-        doc.text(fitTextAmt(row.Type ?? "", 21), AMT_COL_X.type, y + 7);
-        doc.text(fitTextAmt(row.TotalAmount ?? "", 21), AMT_COL_X.total, y + 7);
-        doc.text(fitTextAmt(row.Balance ?? "", 18), AMT_COL_X.balance, y + 7);
-        doc.text(fitTextAmt(row.phoneno ?? "", 26), AMT_COL_X.phone, y + 7);
-        doc.text(fitTextAmt(row.Delivered ?? "", 31), AMT_COL_X.deliver, y + 7);
-
-        y += rowHeight + 2;
-    }
-
-    const pageCount = doc.getNumberOfPages();
-    for (let p = 1; p <= pageCount; p++) {
-        doc.setPage(p);
-        doc.setFontSize(9);
-        doc.text(`Page ${p} of ${pageCount}`, 148, 205, { align: "center" });
-    }
-
-    const now = new Date();
-    const dd = String(now.getDate()).padStart(2, '0');
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const yyyy = now.getFullYear();
-    const today = `${dd}-${mm}-${yyyy}`;
-
-    doc.save(`AmountStatusPICS_${today}.pdf`);
-}
-
-document.getElementById("btnAmountPDF")
-        .addEventListener("click", downloadAmountPDF);
+        document.getElementById("btnAmountPDF")
+            .addEventListener("click", downloadAmountPDF);
 
 
 
 
-buildHeader(); loadGridData();
+        buildHeader(); loadGridData();
 
 
-</script>
+    </script>
 
 
 </body>
+
 </html>

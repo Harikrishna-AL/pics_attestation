@@ -1,292 +1,417 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<link rel="stylesheet" href="Assets/css/Admin_common.css">
-<script src="Assets/js/message.js" defer></script>
 
-<title>Insert Attestation Data</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
-body { background:#eef1f6; font-family:system-ui; }
-.sidebar { width:240px; background:#e8f0fe; height:100vh; padding:20px; position:fixed; left:0; top:0; box-shadow:4px 0 10px rgba(0,0,0,0.08);} 
-.content-area { margin-left:260px; padding:40px 50px; }
-.card-box { background:#fff; border-radius:14px; padding:25px 30px; box-shadow:0 6px 20px rgba(0,0,0,0.08);} 
-.submit-btn { background:#2563eb; color:#fff; padding:10px; width:160px; border-radius:8px; border:none; font-weight:600; }
-.submit-btn:disabled { opacity:.6; cursor:not-allowed; }
- .logo {
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="Assets/css/Admin_common.css">
+  <script src="Assets/js/message.js" defer></script>
+
+  <title>Insert Attestation Data</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #eef1f6;
+      font-family: system-ui;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: #e8f0fe;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      box-shadow: 4px 0 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .content-area {
+      margin-left: 260px;
+      padding: 40px 50px;
+    }
+
+    .card-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 25px 30px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .submit-btn {
+      background: #2563eb;
+      color: #fff;
+      padding: 10px;
+      width: 160px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .logo {
       width: 80px;
       margin-bottom: 15px;
     }
-    
-.back-circle {
-    background: #3a3a3a;      /* dark grey */
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;           /* white arrow */
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.2s ease;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
 
-.back-circle:hover {
-    background: #2b2b2b;
-}
-
-.back-circle:active {
-    transform: scale(0.92);
-}
-.logout-btn {
-    position: absolute;
-    top: 15px;        /* place near top */
-    right: 20px;      /* place at right */
-    background: #ff4d4f;
-    border: none;
-    color: white;
-    padding: 8px 15px;
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 5px;
-    z-index: 9999;    /* ensure stays above content */
-}
-
-
-.title-row h3 {
-    margin: 0;
-    flex-shrink: 0;   /* prevents title from pushing button down */
-}
-
-.insert-link {
-    font-size: 15px;
-    font-weight: 600;
-    color: #6366f1;
-    cursor: pointer;
-    padding: 6px 12px;
-    border-radius: 8px;
-    background: #eef2ff;
-    border: 1px solid #c7d2fe;
-    transition: 0.2s ease-in-out;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-right: 280;    /* ← moves button slightly left */
-}
-
-
-.insert-link:hover {
-    background: #dbe4ff;
-    color: #4338ca;
-    border-color: #818cf8;
-    transform: translateY(-1px);
-}
-
-body {
-    padding-top: 20px; /* pushes content down so logout button won't overlap */
-}
-.sidebar {
-    text-align: center; /* Ensures items stay aligned */
-}
-
-.attendance-container {
-    margin-top: 20px;
-    cursor: pointer;
-}
-
-.attendance-icon {
-    width: 150px;
-    animation: blink 1s infinite;
-}
-
-.attendance-text {
-    margin-top: 8px;
-    font-weight: bold;
-    color: #007bff;
-}
-
-/* Blinking animation */
-@keyframes blink {
-    50% { opacity: 0.2; }
-}
-
-.title-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;   /* space between heading and button */
-}
-
-.home-btn {
-    padding: 8px 20px;
-    background: linear-gradient(135deg, #00c6ff, #0072ff);
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 25px;
-    box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
-    transition: 0.3s;
-}
-
-.home-btn:hover {
-    transform: scale(1.08);
-}
-
-
-
-.loader-submit {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.4);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 99999;
-}
-
-.loadersubmit-box {
-    background: white;
-    padding: 20px 30px;
-    border-radius: 8px;
-    text-align: center;
-    box-shadow: 0 0 10px rgba(0,0,0,0.3);
-}
-
-.spinnersubmit {
-    width: 40px;
-    height: 40px;
-    margin: 0 auto 15px;
-    border: 4px solid #ddd;
-    border-top: 4px solid #0078d4;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    100% {
-        transform: rotate(360deg);
+    .back-circle {
+      background: #3a3a3a;
+      /* dark grey */
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      /* white arrow */
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
-}
 
-</style>
-<link rel="stylesheet" href="Assets/css/pics_theme.css">
-<style>
-/* ===== PICS blue theme - page specific (visual only) ===== */
-body { background: var(--pics-page-bg); font-family: var(--pics-font); color: var(--pics-ink); min-height: 100vh; }
-.sidebar { background: linear-gradient(180deg, var(--pics-navy) 0%, var(--pics-blue-900) 55%, var(--pics-blue-700) 100%); box-shadow: 6px 0 24px rgba(10, 31, 68, .25); color: #fff; padding: 28px 20px; }
-.sidebar .text-primary { color: #fff !important; font-size: 18px; letter-spacing: .3px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .18); }
-.sidebar .logo { width: 96px; border-radius: 20px; padding: 6px; background: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
-.attendance-text { color: #bfdbfe; }
-.attendance-icon { background: #fff; border-radius: 20px; padding: 10px; }
-.title-row h3 { color: var(--pics-blue-900); font-size: 26px; letter-spacing: -.3px; }
-.card-box { margin-top: 22px; border-radius: 20px; border: 1px solid var(--pics-line); box-shadow: var(--pics-shadow); padding: 30px 32px; position: relative; overflow: hidden; }
-.card-box::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--pics-blue-700), var(--pics-sky), transparent); }
-.card-box label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: var(--pics-muted); margin-bottom: 6px; }
-.card-box .form-control { padding: 10px 14px; font-size: 14px; }
-.submit-btn { width: 180px; padding: 12px; }
-</style>
+    .back-circle:hover {
+      background: #2b2b2b;
+    }
+
+    .back-circle:active {
+      transform: scale(0.92);
+    }
+
+    .logout-btn {
+      position: absolute;
+      top: 15px;
+      /* place near top */
+      right: 20px;
+      /* place at right */
+      background: #ff4d4f;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 5px;
+      z-index: 9999;
+      /* ensure stays above content */
+    }
+
+
+    .title-row h3 {
+      margin: 0;
+      flex-shrink: 0;
+      /* prevents title from pushing button down */
+    }
+
+    .insert-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: #6366f1;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      transition: 0.2s ease-in-out;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-right: 280;
+      /* ← moves button slightly left */
+    }
+
+
+    .insert-link:hover {
+      background: #dbe4ff;
+      color: #4338ca;
+      border-color: #818cf8;
+      transform: translateY(-1px);
+    }
+
+    body {
+      padding-top: 20px;
+      /* pushes content down so logout button won't overlap */
+    }
+
+    .sidebar {
+      text-align: center;
+      /* Ensures items stay aligned */
+    }
+
+    .attendance-container {
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .attendance-icon {
+      width: 150px;
+      animation: blink 1s infinite;
+    }
+
+    .attendance-text {
+      margin-top: 8px;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    /* Blinking animation */
+    @keyframes blink {
+      50% {
+        opacity: 0.2;
+      }
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      /* space between heading and button */
+    }
+
+    .home-btn {
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 25px;
+      box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+      transition: 0.3s;
+    }
+
+    .home-btn:hover {
+      transform: scale(1.08);
+    }
+
+
+
+    .loader-submit {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+    }
+
+    .loadersubmit-box {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .spinnersubmit {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 15px;
+      border: 4px solid #ddd;
+      border-top: 4px solid #0078d4;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="Assets/css/pics_theme.css">
+  <style>
+    /* ===== PICS blue theme - page specific (visual only) ===== */
+    body {
+      background: var(--pics-page-bg);
+      font-family: var(--pics-font);
+      color: var(--pics-ink);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, var(--pics-navy) 0%, var(--pics-blue-900) 55%, var(--pics-blue-700) 100%);
+      box-shadow: 6px 0 24px rgba(10, 31, 68, .25);
+      color: #fff;
+      padding: 28px 20px;
+    }
+
+    .sidebar .text-primary {
+      color: #fff !important;
+      font-size: 18px;
+      letter-spacing: .3px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .18);
+    }
+
+    .sidebar .logo {
+      width: 96px;
+      border-radius: 20px;
+      padding: 6px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+    }
+
+    .attendance-text {
+      color: #bfdbfe;
+    }
+
+    .attendance-icon {
+      background: #fff;
+      border-radius: 20px;
+      padding: 10px;
+    }
+
+    .title-row h3 {
+      color: var(--pics-blue-900);
+      font-size: 26px;
+      letter-spacing: -.3px;
+    }
+
+    .card-box {
+      margin-top: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--pics-line);
+      box-shadow: var(--pics-shadow);
+      padding: 30px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pics-blue-700), var(--pics-sky), transparent);
+    }
+
+    .card-box label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--pics-muted);
+      margin-bottom: 6px;
+    }
+
+    .card-box .form-control {
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .submit-btn {
+      width: 180px;
+      padding: 12px;
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV6LB6DN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
 </head>
+
 <body>
 
 
-<div class="sidebar">
-  <h5 class="fw-bold mb-4"></h5>
-  <div class="mb-3 fw-bold text-primary">Insert Data</div>
-      <img src="images/pics_logo.jpg" alt="Company Logo" class="logo">
+  <div class="sidebar">
+    <h5 class="fw-bold mb-4"></h5>
+    <div class="mb-3 fw-bold text-primary">Insert Data</div>
+    <img src="images/pics_logo.jpg" alt="Company Logo" class="logo">
 
 
-      <div id="mattbtn" class="attendance-container" style="display: none;">
-      <img src="images/Attendancelogo.png"
-           class="attendance-icon"
-           alt="Mark Attendance"
-           onclick="goToMarkAttendance()">
+    <div id="mattbtn" class="attendance-container" style="display: none;">
+      <img src="images/Attendancelogo.png" class="attendance-icon" alt="Mark Attendance" onclick="goToMarkAttendance()">
       <div class="attendance-text">Mark Attendance</div>
+    </div>
   </div>
-</div>
 
 
-<div class="content-area">
-  <button id="backBtn" class="back-circle" onclick="goBack()"style="display:none;">←</button>
+  <div class="content-area">
+    <button id="backBtn" class="back-circle" onclick="goBack()" style="display:none;">←</button>
     <button class="logout-btn" id="logoutBtn">Logout</button>
 
- <div class="title-row">
-    <h3 class="fw-bold">Insert New Attestation Record</h3>
+    <div class="title-row">
+      <h3 class="fw-bold">Insert New Attestation Record</h3>
 
       <a href="Home.html" class="home-btn" id="home-btn">
-    🏠 Home
-</a>
-    <div class="insert-link" onclick="goToView()" style="display:none;">
+        🏠 Home
+      </a>
+      <div class="insert-link" onclick="goToView()" style="display:none;">
         ➕ Click here to View data
+      </div>
     </div>
-</div>
 
 
 
-  <div class="card-box">
-    <div class="row g-3">
+    <div class="card-box">
+      <div class="row g-3">
 
-      <div class="col-md-4">
-        <label>Tracking Number</label>
-        <input id="TrackingNumber" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Tracking Number</label>
+          <input id="TrackingNumber" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Submitted By</label>
-        <input id="Submittedby" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Submitted By</label>
+          <input id="Submittedby" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Date of Submission</label>
-        <input type="date" id="DateofSubmission" class="form-control" />
+        <div class="col-md-4">
+          <label>Date of Submission</label>
+          <input type="date" id="DateofSubmission" class="form-control" />
 
-      </div>
+        </div>
 
-      <div class="col-md-4">
-        <label>Status</label>
-        <input id="Status" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Status</label>
+          <input id="Status" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Type</label>
-        <input id="Type" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Type</label>
+          <input id="Type" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Customer Name</label>
-        <input id="CustomerName" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Customer Name</label>
+          <input id="CustomerName" class="form-control" />
+        </div>
 
-      <div class="col-md-6">
-        <label>Document Details</label>
-        <input id="DocumentDetails" class="form-control" />
-      </div>
+        <div class="col-md-6">
+          <label>Document Details</label>
+          <input id="DocumentDetails" class="form-control" />
+        </div>
 
-      <div class="col-md-6">
-        <label>General Comments</label>
-        <input id="GeneralComments" class="form-control" />
-      </div>
+        <div class="col-md-6">
+          <label>General Comments</label>
+          <input id="GeneralComments" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Phone No</label>
-        <input id="phoneno" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Phone No</label>
+          <input id="phoneno" class="form-control" />
+        </div>
 
-<div class="col-md-4">
-  <label>Payment Mode</label>
+        <div class="col-md-4">
+          <label>Payment Mode</label>
 
-  <div class="position-relative">
-    <input
-      id="PaymentMode"
-      class="form-control"
-      list="paymentModeList"
-    placeholder="Select or type Payment Mode"
-    />
-    <span style="
+          <div class="position-relative">
+            <input id="PaymentMode" class="form-control" list="paymentModeList"
+              placeholder="Select or type Payment Mode" />
+            <span style="
       position:absolute;
       right:12px;
       top:50%;
@@ -294,91 +419,86 @@ body { background: var(--pics-page-bg); font-family: var(--pics-font); color: va
       pointer-events:none;
       color:#6c757d;
     ">
-      ▼
-    </span>
-  </div>
+              ▼
+            </span>
+          </div>
 
-  <datalist id="paymentModeList">
-    <option value="GPAY"></option>
-    <option value="GPAY & CASH"></option>
-    <option value="CASH"></option>
-    <option value="Account"></option>
-  </datalist>
-</div>
-
-
+          <datalist id="paymentModeList">
+            <option value="GPAY"></option>
+            <option value="GPAY & CASH"></option>
+            <option value="CASH"></option>
+            <option value="Account"></option>
+          </datalist>
+        </div>
 
 
-      <div class="col-md-4">
-        <label>Total Amount</label>
-        <input id="TotalAmount" class="form-control" />
-      </div>
 
-      <div class="col-md-4">
-        <label>UAE Delivery Charges</label>
-        <input id="UaeDeliveryCharges" class="form-control" />
-      </div>
 
-      <div class="col-md-4">
-        <label>Advance Paid</label>
-        <input id="AdvancePaid" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Total Amount</label>
+          <input id="TotalAmount" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Balance</label>
-        <input id="Balance" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>UAE Delivery Charges</label>
+          <input id="UaeDeliveryCharges" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Passport Number</label>
-        <input id="PassportNumber" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Advance Paid</label>
+          <input id="AdvancePaid" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Submitted Document 1</label>
-        <input id="SubmittedDocument1" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Balance</label>
+          <input id="Balance" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Submitted Document 2</label>
-        <input id="SubmittedDocument2" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Passport Number</label>
+          <input id="PassportNumber" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Submitted Document 3</label>
-        <input id="SubmittedDocument3" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Submitted Document 1</label>
+          <input id="SubmittedDocument1" class="form-control" />
+        </div>
 
-      <div class="col-md-6">
-        <label>Other Docs</label>
-        <input id="OtherDocs" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Submitted Document 2</label>
+          <input id="SubmittedDocument2" class="form-control" />
+        </div>
 
-      <div class="col-md-6">
-        <label>UAE Attestation Number</label>
-        <input id="UAEATTESTNUMBER" class="form-control" />
-      </div>
+        <div class="col-md-4">
+          <label>Submitted Document 3</label>
+          <input id="SubmittedDocument3" class="form-control" />
+        </div>
 
-      
+        <div class="col-md-6">
+          <label>Other Docs</label>
+          <input id="OtherDocs" class="form-control" />
+        </div>
 
-      <div class="col-md-4">
-        <label>Date Process</label>
-        <input id="DateProcess" class="form-control" type="date" />
-      </div>
+        <div class="col-md-6">
+          <label>UAE Attestation Number</label>
+          <input id="UAEATTESTNUMBER" class="form-control" />
+        </div>
 
-   
 
-<div class="col-md-4">
-  <label>Delivered</label>
 
-  <div class="position-relative">
-    <input
-      id="Delivered"
-      class="form-control"
-      list="deliveredList"
-      placeholder="Select or type Delivered"
-    />
-    <span style="
+        <div class="col-md-4">
+          <label>Date Process</label>
+          <input id="DateProcess" class="form-control" type="date" />
+        </div>
+
+
+
+        <div class="col-md-4">
+          <label>Delivered</label>
+
+          <div class="position-relative">
+            <input id="Delivered" class="form-control" list="deliveredList" placeholder="Select or type Delivered" />
+            <span style="
       position:absolute;
       right:12px;
       top:50%;
@@ -386,31 +506,26 @@ body { background: var(--pics-page-bg); font-family: var(--pics-font); color: va
       pointer-events:none;
       color:#6c757d;
     ">
-      ▼
-    </span>
-  </div>
+              ▼
+            </span>
+          </div>
 
-  <datalist id="deliveredList">
-<option value="Y"></option>
-<option value="N"></option>
-<option value="Cancel"></option>
-  </datalist>
-</div>
-
-
+          <datalist id="deliveredList">
+            <option value="Y"></option>
+            <option value="N"></option>
+            <option value="Cancel"></option>
+          </datalist>
+        </div>
 
 
-<div class="col-md-4">
-  <label>Submitted</label>
 
-  <div class="position-relative">
-    <input
-      id="Submitted"
-      class="form-control"
-      list="submittedList"
-      placeholder="Select or type Submitted"
-    />
-    <span style="
+
+        <div class="col-md-4">
+          <label>Submitted</label>
+
+          <div class="position-relative">
+            <input id="Submitted" class="form-control" list="submittedList" placeholder="Select or type Submitted" />
+            <span style="
       position:absolute;
       right:12px;
       top:50%;
@@ -418,31 +533,26 @@ body { background: var(--pics-page-bg); font-family: var(--pics-font); color: va
       pointer-events:none;
       color:#6c757d;
     ">
-      ▼
-    </span>
-  </div>
+              ▼
+            </span>
+          </div>
 
-  <datalist id="submittedList">
-<option value="COK"></option>
-<option value="MUM"></option>
-<option value="KTM"></option>
-<option value="ALP"></option>
-  </datalist>
-</div>
+          <datalist id="submittedList">
+            <option value="COK"></option>
+            <option value="MUM"></option>
+            <option value="KTM"></option>
+            <option value="ALP"></option>
+          </datalist>
+        </div>
 
 
 
-<div class="col-md-4">
-  <label>COUNTRY</label>
+        <div class="col-md-4">
+          <label>COUNTRY</label>
 
-  <div class="position-relative">
-    <input
-      id="COUNTRY"
-      class="form-control"
-      list="countryList"
-      placeholder="Select or type country"
-    />
-    <span style="
+          <div class="position-relative">
+            <input id="COUNTRY" class="form-control" list="countryList" placeholder="Select or type country" />
+            <span style="
       position:absolute;
       right:12px;
       top:50%;
@@ -450,324 +560,327 @@ body { background: var(--pics-page-bg); font-family: var(--pics-font); color: va
       pointer-events:none;
       color:#6c757d;
     ">
-      ▼
-    </span>
-  </div>
+              ▼
+            </span>
+          </div>
 
-  <datalist id="countryList">
-<option value="UAE"></option>
-<option value="KUWAIT"></option>
-<option value="BAHRAIN"></option>
-<option value="QATAR"></option>
-<option value="SAUDI ARABIA"></option>
-<option value="OMAN"></option>
-<option value="UK"></option>
-<option value="CANADA"></option>
-<option value="EUROPE"></option>
-<option value="USA"></option>
+          <datalist id="countryList">
+            <option value="UAE"></option>
+            <option value="KUWAIT"></option>
+            <option value="BAHRAIN"></option>
+            <option value="QATAR"></option>
+            <option value="SAUDI ARABIA"></option>
+            <option value="OMAN"></option>
+            <option value="UK"></option>
+            <option value="CANADA"></option>
+            <option value="EUROPE"></option>
+            <option value="USA"></option>
 
-  </datalist>
-</div>
+          </datalist>
+        </div>
 
 
 
-      <div class="col-12 mt-4">
-        <button id="submitBtn" class="submit-btn" type="button" onclick="submitData()">Submit</button>
+        <div class="col-12 mt-4">
+          <button id="submitBtn" class="submit-btn" type="button" onclick="submitData()">Submit</button>
+        </div>
+
+
+        <div id="loadersubmit" class="loader-submit" style="display:none;">
+          <div class="loadersubmit-box">
+            <div class="spinnersubmit"></div>
+            <p>Submitting data, please wait...</p>
+          </div>
+        </div>
       </div>
-
-
-    <div id="loadersubmit" class="loader-submit" style="display:none;">
-    <div class="loadersubmit-box">
-        <div class="spinnersubmit"></div>
-        <p>Submitting data, please wait...</p>
     </div>
-    </div>
-  </div>
-</div>
-  <!-- Supabase client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Your global config -->
-  <script src="Assets/js/supabaseConfig.js"></script>
-  <script src="Assets/js/Logout.js"></script>
+    <!-- Supabase client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Your global config -->
+    <script src="Assets/js/supabaseConfig.js"></script>
+    <script src="Assets/js/Logout.js"></script>
 
-  <script>
+    <script>
 
-window.supabaseClient.auth
-  .getSession()
-  .then(({ data }) => {
-    if (!data.session) {
-      window.location.href = "Login_Admin.html";
-      return;
-    }
+      window.supabaseClient.auth
+        .getSession()
+        .then(({ data }) => {
+          if (!data.session) {
+            window.location.href = "Login_Admin.html";
+            return;
+          }
 
 
-    // ROLE-BASED BACK BUTTON CONTROL
-    const role = data.session.user.user_metadata?.role;
+          // ROLE-BASED BACK BUTTON CONTROL
+          const role = data.session.user.user_metadata?.role;
 
-    if (role === "staff") {
-        // hide back button for staff
-        const backBtn = document.getElementById("backBtn");
-        
-        if (backBtn) backBtn.style.display = "none";
-        
-            
+          if (role === "staff") {
+            // hide back button for staff
+            const backBtn = document.getElementById("backBtn");
+
+            if (backBtn) backBtn.style.display = "none";
 
 
 
-    } 
-    else {
-        // show back button for admin
-        //const backBtn = document.getElementById("backBtn");
-        const markbtn = document.getElementById("mattbtn");
 
-        //if (backBtn) backBtn.style.display = "inline-block";
-        if (markbtn) markbtn.style.display = "none";
 
-          const homebtn = document.getElementById("home-btn");
-homebtn.style.display = "none";
 
-    }
-});
-document.getElementById("logoutBtn")?.addEventListener("click", logoutUser);
+          }
+          else {
+            // show back button for admin
+            //const backBtn = document.getElementById("backBtn");
+            const markbtn = document.getElementById("mattbtn");
+
+            //if (backBtn) backBtn.style.display = "inline-block";
+            if (markbtn) markbtn.style.display = "none";
+
+            const homebtn = document.getElementById("home-btn");
+            homebtn.style.display = "none";
+
+          }
+        });
+      document.getElementById("logoutBtn")?.addEventListener("click", logoutUser);
 
     </script>
 
-<script>
-  
-
-// ---- Double-submit protection ----------------------------------------------
-// isSubmitting blocks a second send while one is in progress (double click, key
-// repeat, double tap). The "last sent" note, kept on this device, warns before the
-// same Tracking Number is sent again after a slow or dropped connection.
-let isSubmitting = false;
-const LAST_SENT_KEY = "picsInsertLastSent";
-const DUP_WINDOW_MS = 30 * 60 * 1000;   // 30 minutes
-const SEND_TIMEOUT_MS = 60 * 1000;      // stop waiting after 60 seconds
-
-function setSubmitting(on) {
-  isSubmitting = on;
-  const btn = document.getElementById("submitBtn");
-  if (btn) {
-    btn.disabled = on;
-    btn.textContent = on ? "Submitting..." : "Submit";
-  }
-}
-function readLastSent() {
-  try { return JSON.parse(localStorage.getItem(LAST_SENT_KEY) || "null"); }
-  catch (e) { return null; }
-}
-function rememberSent(key, confirmed) {
-  try { localStorage.setItem(LAST_SENT_KEY, JSON.stringify({ key: key, at: Date.now(), ok: confirmed })); }
-  catch (e) { /* private mode: the lock above still works */ }
-}
-
-function submitData() {
-  if (isSubmitting) return;   // a send is already running
-
-  
-  const requiredFields = [
-    "TrackingNumber",
-    "Submittedby",
-    "DateofSubmission",
-    "Status",
-    "Type",
-    "CustomerName",
-    "DocumentDetails",
-    "GeneralComments",
-    "phoneno",
-    "PaymentMode",
-    "TotalAmount",
-    "UaeDeliveryCharges",
-    "AdvancePaid",
-    "Balance",
-    "PassportNumber",
-    "SubmittedDocument1",
-    "SubmittedDocument2",
-    "SubmittedDocument3",
-    "OtherDocs",
-    "UAEATTESTNUMBER",
-    "Delivered",
-    "Submitted",
-    "COUNTRY"
-  ];
-
-  let isValid = true;
-  let firstInvalid = null;
-
-  //  Reset borders first
-  requiredFields.forEach(id => {
-    document.getElementById(id).style.border = "1px solid #ccc";
-  });
-
-  //  Check empty fields
-  requiredFields.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el.value.trim()) {
-      isValid = false;
-      el.style.border = "2px solid red";
-      if (!firstInvalid) firstInvalid = el;
-    }
-  });
-
-  if (!isValid) {
-    //alert("Please fill all required fields.");
-showError('Failed!', 'Please fill all required fields.', { autoCloseMs: 5000 });
-
-firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-    firstInvalid.focus();
-    return;
-  }
-
-  const apiUrl ="https://script.google.com/macros/s/AKfycbzEHL5jJkkkRL4d4srQb3_W5ZgiBSzx0xRkCH-wm9fjCf8V9vaz4W2sDHuOfrYCLffk/exec";
-  const data = {
-    TrackingNumber: document.getElementById("TrackingNumber").value,
-    Submittedby: document.getElementById("Submittedby").value,
-    DateofSubmission: document.getElementById("DateofSubmission").value,
-    Status: document.getElementById("Status").value,
-    Type: document.getElementById("Type").value,
-    CustomerName: document.getElementById("CustomerName").value,
-    DocumentDetails: document.getElementById("DocumentDetails").value,
-    GeneralComments: document.getElementById("GeneralComments").value,
-    phoneno: document.getElementById("phoneno").value,
-    PaymentMode: document.getElementById("PaymentMode").value,
-    TotalAmount: document.getElementById("TotalAmount").value,
-    UaeDeliveryCharges: document.getElementById("UaeDeliveryCharges").value,
-    AdvancePaid: document.getElementById("AdvancePaid").value,
-    Balance: document.getElementById("Balance").value,
-    PassportNumber: document.getElementById("PassportNumber").value,
-    SubmittedDocument1: document.getElementById("SubmittedDocument1").value,
-    SubmittedDocument2: document.getElementById("SubmittedDocument2").value,
-    SubmittedDocument3: document.getElementById("SubmittedDocument3").value,
-    OtherDocs: document.getElementById("OtherDocs").value,
-    UAEATTESTNUMBER: document.getElementById("UAEATTESTNUMBER").value,
-    DateProcess: document.getElementById("DateProcess").value,
-    Delivered: document.getElementById("Delivered").value,
-    Submitted: document.getElementById("Submitted").value,
-    COUNTRY: document.getElementById("COUNTRY").value,
-    PassCode: "none",
-    TYPE:"none"
-  };
-
-  const key = String(data.TrackingNumber).trim().toLowerCase();
-  const last = readLastSent();
-  if (last && last.key === key && Date.now() - last.at < DUP_WINDOW_MS) {
-    showMessage({
-      type: "info",
-      title: "Already sent?",
-      text: 'Tracking number "' + data.TrackingNumber.trim() + '" was sent a few minutes ago from this device' +
-        (last.ok ? "." : ", but the connection dropped, so we are not sure it was saved.") +
-        " Sending it again can create a duplicate. Please check View Data first, or send it again if you are sure.",
-      buttonText: "Send again",
-      closeOnBackdrop: false,
-      onClose: function (reason) { if (reason === "action") sendData(apiUrl, data, key); }
-    });
-    return;
-  }
-  sendData(apiUrl, data, key);
-}
-
-function sendData(apiUrl, data, key) {
-  if (isSubmitting) return;
-  setSubmitting(true);
-  showLoadersubmit();
-  rememberSent(key, false);   // noted before sending, so a dropped connection is still remembered
-
-  const ctrl = window.AbortController ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS) : null;
-
-  fetch(apiUrl, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify(data),
-    headers: {
-      "Content-Type": "application/json"
-    },
-    signal: ctrl ? ctrl.signal : undefined
-  })
-  .then(() => {
-    rememberSent(key, true);
-    hideLoadersubmit();
-    showSuccess('Saved!', 'Data submitted successfully!');
-    clearForm();
-  })
-  .catch(err => {
-    hideLoadersubmit();
-    showError('Not confirmed',
-      'The connection was interrupted, so we cannot tell if this entry was saved. ' +
-      'Please check View Data before submitting again. Your form has been kept.',
-      { buttonText: 'OK', closeOnBackdrop: false });
-  })
-  .finally(() => {
-    if (timer) clearTimeout(timer);
-    setSubmitting(false);
-  });
-}
-
-function clearForm() {
-  document.getElementById("TrackingNumber").value = "";
-  document.getElementById("Submittedby").value = "";
-  document.getElementById("DateofSubmission").value = "";
-  document.getElementById("Status").value = "";
-  document.getElementById("Type").value = "";
-  document.getElementById("CustomerName").value = "";
-  document.getElementById("DocumentDetails").value = "";
-  document.getElementById("GeneralComments").value = "";
-  document.getElementById("phoneno").value = "";
-  document.getElementById("PaymentMode").value = "";
-  document.getElementById("TotalAmount").value = "";
-  document.getElementById("UaeDeliveryCharges").value = "";
-  document.getElementById("AdvancePaid").value = "";
-  document.getElementById("Balance").value = "";
-  document.getElementById("PassportNumber").value = "";
-  document.getElementById("SubmittedDocument1").value = "";
-  document.getElementById("SubmittedDocument2").value = "";
-  document.getElementById("SubmittedDocument3").value = "";
-  document.getElementById("OtherDocs").value = "";
-  document.getElementById("UAEATTESTNUMBER").value = "";
-  document.getElementById("DateProcess").value = "";
-  document.getElementById("Delivered").value = "";
- document.getElementById("Submitted").value = ""; 
-  document.getElementById("COUNTRY").value = "";
-}
-function goBack(){ window.location.href = 'Dashboard_Admin.html'; }
-function goToView() {
-    window.location.href = "ViewData_Admin.html";
-}
-function goToMarkAttendance() {
-    window.location.href = "Markattendance.html";
-}
+    <script>
 
 
+      // ---- Double-submit protection ----------------------------------------------
+      // isSubmitting blocks a second send while one is in progress (double click, key
+      // repeat, double tap). The "last sent" note, kept on this device, warns before the
+      // same Tracking Number is sent again after a slow or dropped connection.
+      let isSubmitting = false;
+      const LAST_SENT_KEY = "picsInsertLastSent";
+      const DUP_WINDOW_MS = 30 * 60 * 1000;   // 30 minutes
+      const SEND_TIMEOUT_MS = 60 * 1000;      // stop waiting after 60 seconds
+
+      function setSubmitting(on) {
+        isSubmitting = on;
+        const btn = document.getElementById("submitBtn");
+        if (btn) {
+          btn.disabled = on;
+          btn.textContent = on ? "Submitting..." : "Submit";
+        }
+      }
+      function readLastSent() {
+        try { return JSON.parse(localStorage.getItem(LAST_SENT_KEY) || "null"); }
+        catch (e) { return null; }
+      }
+      function rememberSent(key, confirmed) {
+        try { localStorage.setItem(LAST_SENT_KEY, JSON.stringify({ key: key, at: Date.now(), ok: confirmed })); }
+        catch (e) { /* private mode: the lock above still works */ }
+      }
+
+      function submitData() {
+        if (isSubmitting) return;   // a send is already running
+
+
+        const requiredFields = [
+          "TrackingNumber",
+          "Submittedby",
+          "DateofSubmission",
+          "Status",
+          "Type",
+          "CustomerName",
+          "DocumentDetails",
+          "GeneralComments",
+          "phoneno",
+          "PaymentMode",
+          "TotalAmount",
+          "UaeDeliveryCharges",
+          "AdvancePaid",
+          "Balance",
+          "PassportNumber",
+          "SubmittedDocument1",
+          "SubmittedDocument2",
+          "SubmittedDocument3",
+          "OtherDocs",
+          "UAEATTESTNUMBER",
+          "Delivered",
+          "Submitted",
+          "COUNTRY"
+        ];
+
+        let isValid = true;
+        let firstInvalid = null;
+
+        //  Reset borders first
+        requiredFields.forEach(id => {
+          document.getElementById(id).style.border = "1px solid #ccc";
+        });
+
+        //  Check empty fields
+        requiredFields.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el.value.trim()) {
+            isValid = false;
+            el.style.border = "2px solid red";
+            if (!firstInvalid) firstInvalid = el;
+          }
+        });
+
+        if (!isValid) {
+          //alert("Please fill all required fields.");
+          showError('Failed!', 'Please fill all required fields.', { autoCloseMs: 5000 });
+
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          firstInvalid.focus();
+          return;
+        }
+
+        const apiUrl = "https://script.google.com/macros/s/AKfycbzEHL5jJkkkRL4d4srQb3_W5ZgiBSzx0xRkCH-wm9fjCf8V9vaz4W2sDHuOfrYCLffk/exec";
+        const data = {
+          TrackingNumber: document.getElementById("TrackingNumber").value,
+          Submittedby: document.getElementById("Submittedby").value,
+          DateofSubmission: document.getElementById("DateofSubmission").value,
+          Status: document.getElementById("Status").value,
+          Type: document.getElementById("Type").value,
+          CustomerName: document.getElementById("CustomerName").value,
+          DocumentDetails: document.getElementById("DocumentDetails").value,
+          GeneralComments: document.getElementById("GeneralComments").value,
+          phoneno: document.getElementById("phoneno").value,
+          PaymentMode: document.getElementById("PaymentMode").value,
+          TotalAmount: document.getElementById("TotalAmount").value,
+          UaeDeliveryCharges: document.getElementById("UaeDeliveryCharges").value,
+          AdvancePaid: document.getElementById("AdvancePaid").value,
+          Balance: document.getElementById("Balance").value,
+          PassportNumber: document.getElementById("PassportNumber").value,
+          SubmittedDocument1: document.getElementById("SubmittedDocument1").value,
+          SubmittedDocument2: document.getElementById("SubmittedDocument2").value,
+          SubmittedDocument3: document.getElementById("SubmittedDocument3").value,
+          OtherDocs: document.getElementById("OtherDocs").value,
+          UAEATTESTNUMBER: document.getElementById("UAEATTESTNUMBER").value,
+          DateProcess: document.getElementById("DateProcess").value,
+          Delivered: document.getElementById("Delivered").value,
+          Submitted: document.getElementById("Submitted").value,
+          COUNTRY: document.getElementById("COUNTRY").value,
+          PassCode: "none",
+          TYPE: "none"
+        };
+
+        const key = String(data.TrackingNumber).trim().toLowerCase();
+        const last = readLastSent();
+        if (last && last.key === key && Date.now() - last.at < DUP_WINDOW_MS) {
+          showMessage({
+            type: "info",
+            title: "Already sent?",
+            text: 'Tracking number "' + data.TrackingNumber.trim() + '" was sent a few minutes ago from this device' +
+              (last.ok ? "." : ", but the connection dropped, so we are not sure it was saved.") +
+              " Sending it again can create a duplicate. Please check View Data first, or send it again if you are sure.",
+            buttonText: "Send again",
+            closeOnBackdrop: false,
+            onClose: function (reason) { if (reason === "action") sendData(apiUrl, data, key); }
+          });
+          return;
+        }
+        sendData(apiUrl, data, key);
+      }
+
+      function sendData(apiUrl, data, key) {
+        if (isSubmitting) return;
+        setSubmitting(true);
+        showLoadersubmit();
+        rememberSent(key, false);   // noted before sending, so a dropped connection is still remembered
+
+        const ctrl = window.AbortController ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS) : null;
+
+        fetch(apiUrl, {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify(data),
+          headers: {
+            "Content-Type": "application/json"
+          },
+          signal: ctrl ? ctrl.signal : undefined
+        })
+          .then(() => {
+            rememberSent(key, true);
+            hideLoadersubmit();
+            showSuccess('Saved!', 'Data submitted successfully!');
+            clearForm();
+          })
+          .catch(err => {
+            hideLoadersubmit();
+            showError('Not confirmed',
+              'The connection was interrupted, so we cannot tell if this entry was saved. ' +
+              'Please check View Data before submitting again. Your form has been kept.',
+              { buttonText: 'OK', closeOnBackdrop: false });
+          })
+          .finally(() => {
+            if (timer) clearTimeout(timer);
+            setSubmitting(false);
+          });
+      }
+
+      function clearForm() {
+        document.getElementById("TrackingNumber").value = "";
+        document.getElementById("Submittedby").value = "";
+        document.getElementById("DateofSubmission").value = "";
+        document.getElementById("Status").value = "";
+        document.getElementById("Type").value = "";
+        document.getElementById("CustomerName").value = "";
+        document.getElementById("DocumentDetails").value = "";
+        document.getElementById("GeneralComments").value = "";
+        document.getElementById("phoneno").value = "";
+        document.getElementById("PaymentMode").value = "";
+        document.getElementById("TotalAmount").value = "";
+        document.getElementById("UaeDeliveryCharges").value = "";
+        document.getElementById("AdvancePaid").value = "";
+        document.getElementById("Balance").value = "";
+        document.getElementById("PassportNumber").value = "";
+        document.getElementById("SubmittedDocument1").value = "";
+        document.getElementById("SubmittedDocument2").value = "";
+        document.getElementById("SubmittedDocument3").value = "";
+        document.getElementById("OtherDocs").value = "";
+        document.getElementById("UAEATTESTNUMBER").value = "";
+        document.getElementById("DateProcess").value = "";
+        document.getElementById("Delivered").value = "";
+        document.getElementById("Submitted").value = "";
+        document.getElementById("COUNTRY").value = "";
+      }
+      function goBack() { window.location.href = 'Dashboard_Admin.html'; }
+      function goToView() {
+        window.location.href = "ViewData_Admin.html";
+      }
+      function goToMarkAttendance() {
+        window.location.href = "Markattendance.html";
+      }
 
 
 
-</script>
-<!-- your form, inputs, page UI here -->
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, "0");
-    const dd = String(today.getDate()).padStart(2, "0");
 
-    // Set ISO value so browser can display correctly
-    document.getElementById("DateofSubmission").value = `${yyyy}-${mm}-${dd}`;
+
+    </script>
+    <!-- your form, inputs, page UI here -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, "0");
+        const dd = String(today.getDate()).padStart(2, "0");
+
+        // Set ISO value so browser can display correctly
+        document.getElementById("DateofSubmission").value = `${yyyy}-${mm}-${dd}`;
         document.getElementById("DateProcess").value = `${yyyy}-${mm}-${dd}`;
 
-});
-function showLoadersubmit() {
-    document.getElementById("loadersubmit").style.display = "flex";
-}
+      });
+      function showLoadersubmit() {
+        document.getElementById("loadersubmit").style.display = "flex";
+      }
 
-function hideLoadersubmit() {
-    document.getElementById("loadersubmit").style.display = "none";
-}
-</script>
+      function hideLoadersubmit() {
+        document.getElementById("loadersubmit").style.display = "none";
+      }
+    </script>
 
 
 </body>
+
 </html>
 
 
 </body>
+
 </html>

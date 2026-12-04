@@ -1,75 +1,121 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>Authenticating...</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="Assets/js/supabaseConfig.js"></script>
-    <link rel="stylesheet" href="Assets/css/Admin_common.css">
-<script src="Assets/js/message.js" defer></script>
-<link rel="stylesheet" href="Assets/css/pics_theme.css">
-<style>
-/* ===== PICS blue theme - page specific (visual only) ===== */
-body { margin: 0 !important; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--pics-font) !important; color: #fff; background: radial-gradient(circle at 15% 20%, rgba(0, 198, 255, .35), transparent 45%), radial-gradient(circle at 85% 80%, rgba(30, 123, 255, .45), transparent 45%), linear-gradient(135deg, #0a1f44 0%, #0b3a8f 50%, #0057d9 100%); }
-h2 { margin: 0 0 6px; font-weight: 600; font-size: 24px; letter-spacing: .3px; }
-h2::before { content: ""; display: block; width: 52px; height: 52px; margin: 0 auto 22px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, .2); border-top-color: #7dd3fc; animation: pics-spin 1s linear infinite; }
-p { margin: 0; color: rgba(255, 255, 255, .75); font-size: 14px; }
-@keyframes pics-spin { to { transform: rotate(360deg); } }
-</style>
+  <link rel="stylesheet" href="Assets/css/Admin_common.css">
+  <script src="Assets/js/message.js" defer></script>
+  <link rel="stylesheet" href="Assets/css/pics_theme.css">
+  <style>
+    /* ===== PICS blue theme - page specific (visual only) ===== */
+    body {
+      margin: 0 !important;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--pics-font) !important;
+      color: #fff;
+      background: radial-gradient(circle at 15% 20%, rgba(0, 198, 255, .35), transparent 45%), radial-gradient(circle at 85% 80%, rgba(30, 123, 255, .45), transparent 45%), linear-gradient(135deg, #0a1f44 0%, #0b3a8f 50%, #0057d9 100%);
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: .3px;
+    }
+
+    h2::before {
+      content: "";
+      display: block;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, .2);
+      border-top-color: #7dd3fc;
+      animation: pics-spin 1s linear infinite;
+    }
+
+    p {
+      margin: 0;
+      color: rgba(255, 255, 255, .75);
+      font-size: 14px;
+    }
+
+    @keyframes pics-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV6LB6DN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
 </head>
+
 <body style="font-family: Arial; text-align:center; margin-top:100px;">
 
   <h2>Authenticating...</h2>
   <p>Please wait...</p>
 
- <script>
+  <script>
 
-  async function handleLogin() {
+    async function handleLogin() {
 
-    const supabase = window.supabaseClient;
+      const supabase = window.supabaseClient;
 
-    if (!supabase) {
-       showError("Supabase client not loaded.", {
-            buttonText: "OK",
-            onClose: () => window.location.href = "Login_Admin.html"
+      if (!supabase) {
+        showError("Supabase client not loaded.", {
+          buttonText: "OK",
+          onClose: () => window.location.href = "Login_Admin.html"
         });
-    }
+      }
 
-    const { data, error } = await supabase.auth.getSession();
+      const { data, error } = await supabase.auth.getSession();
 
-    if (error) {
+      if (error) {
         showError("Session error", {
-            buttonText: "OK",
-            onClose: () => window.location.href = "Login_Admin.html"
+          buttonText: "OK",
+          onClose: () => window.location.href = "Login_Admin.html"
         });
-    }
+      }
 
-    const session = data.session;
+      const session = data.session;
 
-    if (!session) {
-      window.location.replace("Login_Admin.html");
-      return;
-    }
+      if (!session) {
+        window.location.replace("Login_Admin.html");
+        return;
+      }
 
-    const role = session.user.user_metadata?.role;
+      const role = session.user.user_metadata?.role;
 
-    if (role === "admin") {
-      window.location.replace("Dashboard_Admin.html");
-    } 
-    else if (role === "staff") {
-      window.location.replace("Home.html");
-    } 
-    else {
+      if (role === "admin") {
+        window.location.replace("Dashboard_Admin.html");
+      }
+      else if (role === "staff") {
+        window.location.replace("Home.html");
+      }
+      else {
         showError("No role assigned", {
-            buttonText: "OK",
-            onClose: () => window.location.href = "Login_Admin.html"
+          buttonText: "OK",
+          onClose: () => window.location.href = "Login_Admin.html"
         });
+      }
     }
-  }
 
-  // Small delay allows Supabase to process token from URL
-  setTimeout(handleLogin, 800);
+    // Small delay allows Supabase to process token from URL
+    setTimeout(handleLogin, 800);
 
-</script>
+  </script>
 
 </body>
+
 </html>

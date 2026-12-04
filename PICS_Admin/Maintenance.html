@@ -1,122 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Under Maintenance</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Maintenance</title>
 
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Segoe UI', sans-serif;
-    }
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV6LB6DN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
 
-    body {
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(-45deg, #1e3c72, #2a5298, #0f2027, #203a43);
-        background-size: 400% 400%;
-        animation: gradientMove 10s ease infinite;
-        color: #fff;
-        text-align: center;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
 
-    @keyframes gradientMove {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #0f2027, #203a43);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+            color: #fff;
+            text-align: center;
+        }
 
-    .container {
-        background: rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(12px);
-        padding: 50px 40px;
-        border-radius: 20px;
-        width: 90%;
-        max-width: 500px;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        animation: floatCard 4s ease-in-out infinite;
-    }
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
 
-    @keyframes floatCard {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-10px); }
-    }
+            50% {
+                background-position: 100% 50%;
+            }
 
-    .logo {
-        width: 120px;
-        margin-bottom: 20px;
-    }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
 
-    h1 {
-        font-size: 28px;
-        margin-bottom: 15px;
-        letter-spacing: 1px;
-    }
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 50px 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            animation: floatCard 4s ease-in-out infinite;
+        }
 
-    p {
-        font-size: 16px;
-        opacity: 0.9;
-        margin-bottom: 25px;
-    }
+        @keyframes floatCard {
 
-    .loader {
-        border: 4px solid rgba(255,255,255,0.2);
-        border-top: 4px solid #fff;
-        border-radius: 50%;
-        width: 45px;
-        height: 45px;
-        margin: 0 auto;
-        animation: spin 1s linear infinite;
-    }
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
 
-    @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
 
-    .footer {
-        margin-top: 20px;
-        font-size: 13px;
-        opacity: 0.7;
-    }
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+        }
 
-</style>
-<link rel="stylesheet" href="Assets/css/pics_theme.css">
-<style>
-/* ===== PICS blue theme - page specific (visual only) ===== */
-* { font-family: var(--pics-font); }
-body { background: linear-gradient(-45deg, #0a1f44, #0b3a8f, #1d4ed8, #0369a1); background-size: 400% 400%; }
-.container { border: 1px solid rgba(255, 255, 255, .18); border-radius: 24px; box-shadow: 0 24px 50px rgba(4, 20, 60, .45); }
-.logo { border-radius: 22px; padding: 6px; background: #fff; box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
-h1 { font-weight: 700; letter-spacing: .3px; }
-.loader { border-color: rgba(255, 255, 255, .2); border-top-color: #7dd3fc; }
-.loader { background: transparent; backdrop-filter: none; }
-</style>
+        h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin: 0 auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+    </style>
+    <link rel="stylesheet" href="Assets/css/pics_theme.css">
+    <style>
+        /* ===== PICS blue theme - page specific (visual only) ===== */
+        * {
+            font-family: var(--pics-font);
+        }
+
+        body {
+            background: linear-gradient(-45deg, #0a1f44, #0b3a8f, #1d4ed8, #0369a1);
+            background-size: 400% 400%;
+        }
+
+        .container {
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 24px;
+            box-shadow: 0 24px 50px rgba(4, 20, 60, .45);
+        }
+
+        .logo {
+            border-radius: 22px;
+            padding: 6px;
+            background: #fff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+        }
+
+        h1 {
+            font-weight: 700;
+            letter-spacing: .3px;
+        }
+
+        .loader {
+            border-color: rgba(255, 255, 255, .2);
+            border-top-color: #7dd3fc;
+        }
+
+        .loader {
+            background: transparent;
+            backdrop-filter: none;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <!-- 🔹 PUT YOUR COMPANY LOGO PATH BELOW -->
-    <img src="images/pics_logo.jpg" alt="Company Logo" class="logo">
+        <!-- 🔹 PUT YOUR COMPANY LOGO PATH BELOW -->
+        <img src="images/pics_logo.jpg" alt="Company Logo" class="logo">
 
-    <h1>We'll Be Back Soon!</h1>
-    <p>Our website is currently undergoing scheduled maintenance.<br>
-    Thank you for your patience.</p>
+        <h1>We'll Be Back Soon!</h1>
+        <p>Our website is currently undergoing scheduled maintenance.<br>
+            Thank you for your patience.</p>
 
-    <div class="loader"></div>
+        <div class="loader"></div>
 
-    <div class="footer">
-        © 2026 PICS
+        <div class="footer">
+            © 2026 PICS
+        </div>
+
     </div>
 
-</div>
-
 </body>
+
 </html>
