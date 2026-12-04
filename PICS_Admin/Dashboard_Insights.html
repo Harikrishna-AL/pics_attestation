@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <title>Insights - picsattestation.in</title>
   <link rel="stylesheet" href="Assets/css/Admin_common.css">
-<script src="Assets/js/message.js" defer></script>
+  <script src="Assets/js/message.js" defer></script>
 
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,85 +15,308 @@
 
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="Assets/js/pics_chart_theme.js"></script>
+  <script src="Assets/js/pics_chart_theme.js"></script>
 
   <style>
     :root {
       --muted: #6b7280;
-      --card-shadow: 0 10px 30px rgba(12,15,35,0.04);
-      --card-border: rgba(15,23,42,0.03);
+      --card-shadow: 0 10px 30px rgba(12, 15, 35, 0.04);
+      --card-border: rgba(15, 23, 42, 0.03);
     }
-    body { background:#f5f7fb; color:#0f172a; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0; }
-    .page-wrap { max-width:1100px; margin:26px auto; padding:0 18px; }
-    .topbar { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
-    .back-circle { background:#3a3a3a; color:#fff; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(17,24,39,0.08); }
-    .back-circle:hover { transform:translateY(-2px); background:#2b2b2b; }
 
-    .form-container { background:#fff; padding:20px; border-radius:12px; box-shadow:var(--card-shadow); border:1px solid var(--card-border); }
-    .cards { display:flex; gap:14px; margin-bottom:14px; flex-wrap:wrap; }
-    .stat-card { flex:1 1 220px; min-width:220px; background:linear-gradient(180deg,#fff,#fbfdff); border-radius:10px; padding:12px; border:1px solid var(--card-border); box-shadow:0 8px 24px rgba(12,15,35,0.03); }
-    .stat-card h6 { margin:0; font-size:13px; color:var(--muted); }
-    .stat { font-size:26px; font-weight:700; margin-top:8px; color:#0f172a; }
+    body {
+      background: #f5f7fb;
+      color: #0f172a;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      margin: 0;
+    }
 
-    .chart-box { background:#fff; border-radius:10px; padding:16px; box-shadow:var(--card-shadow); border:1px solid var(--card-border); }
-    .muted { color:var(--muted); font-size:13px; }
+    .page-wrap {
+      max-width: 1100px;
+      margin: 26px auto;
+      padding: 0 18px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .back-circle {
+      background: #3a3a3a;
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.08);
+    }
+
+    .back-circle:hover {
+      transform: translateY(-2px);
+      background: #2b2b2b;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--card-border);
+    }
+
+    .cards {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      flex: 1 1 220px;
+      min-width: 220px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 8px 24px rgba(12, 15, 35, 0.03);
+    }
+
+    .stat-card h6 {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stat {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 8px;
+      color: #0f172a;
+    }
+
+    .chart-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--card-border);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     /* Add inside your existing <style> */
-.chart-box { position: relative; }
-.chart-box canvas {
-  width: 100% !important;
-  height: 260px !important;   /* fixed height — change to desired px */
-  display: block;
-}
-.logout-btn {
-    position: absolute;
-    top: 15px;        /* place near top */
-    right: 20px;      /* place at right */
-    background: #ff4d4f;
-    border: none;
-    color: white;
-    padding: 8px 15px;
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 5px;
-    z-index: 9999;    /* ensure stays above content */
-}
-body {
-    padding-top: 20px; /* pushes content down so logout button won't overlap */
-}
+    .chart-box {
+      position: relative;
+    }
+
+    .chart-box canvas {
+      width: 100% !important;
+      height: 260px !important;
+      /* fixed height — change to desired px */
+      display: block;
+    }
+
+    .logout-btn {
+      position: absolute;
+      top: 15px;
+      /* place near top */
+      right: 20px;
+      /* place at right */
+      background: #ff4d4f;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 5px;
+      z-index: 9999;
+      /* ensure stays above content */
+    }
+
+    body {
+      padding-top: 20px;
+      /* pushes content down so logout button won't overlap */
+    }
 
 
-    .debug { margin-top:12px; font-family:monospace; font-size:12px; color:#111; background:#fff; padding:10px; border-radius:8px; border:1px solid #eee; overflow:auto; max-height:160px;}
-    @media (max-width:780px) { .cards { flex-direction:column; } }
+    .debug {
+      margin-top: 12px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #111;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      overflow: auto;
+      max-height: 160px;
+    }
+
+    @media (max-width:780px) {
+      .cards {
+        flex-direction: column;
+      }
+    }
   </style>
-<link rel="stylesheet" href="Assets/css/pics_theme.css">
-<style>
-/* ===== PICS blue theme - page specific (visual only) ===== */
-body { background: var(--pics-page-bg); font-family: var(--pics-font); color: var(--pics-ink); min-height: 100vh; }
-.topbar h3 { color: var(--pics-blue-900); font-weight: 700; font-size: 26px; letter-spacing: -.3px; }
-.muted { color: var(--pics-muted); }
-.form-container { border-radius: 20px; border: 1px solid var(--pics-line); box-shadow: var(--pics-shadow); padding: 24px; }
-.cards { gap: 16px; margin-bottom: 18px; }
-.stat-card { border: 0; border-radius: 18px; padding: 18px 20px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 14px 30px rgba(15, 45, 110, .22); transition: transform .25s, box-shadow .25s; }
-.stat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 38px rgba(15, 45, 110, .30); }
-.stat-card::after { content: ""; position: absolute; width: 130px; height: 130px; right: -40px; top: -50px; border-radius: 50%; background: rgba(255, 255, 255, .10); pointer-events: none; }
-.stat-card:nth-child(1) { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
-.stat-card:nth-child(2) { background: linear-gradient(135deg, #0369a1, #0ea5e9); }
-.stat-card:nth-child(3) { background: linear-gradient(135deg, #0a1f44, #1e40af); }
-.stat-card h6 { color: rgba(255, 255, 255, .85); text-transform: uppercase; font-size: 12px; font-weight: 600; letter-spacing: .8px; }
-.stat-card .stat { color: #fff; font-size: 28px; letter-spacing: -.3px; }
-.stat-card .muted { color: rgba(255, 255, 255, .78); font-size: 12px; }
-.chart-box { border-radius: 18px; border: 1px solid var(--pics-line); box-shadow: var(--pics-shadow); padding: 20px; overflow: hidden; }
-.chart-box::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--pics-blue-700), var(--pics-sky), transparent); }
-.chart-box strong { color: var(--pics-ink); font-weight: 600; font-size: 15px; }
-#summarySmall { background: var(--pics-blue-50); color: var(--pics-blue-700); padding: 4px 12px; border-radius: 999px; font-weight: 500; font-size: 12px; }
-.debug { background: #f7faff; border: 1px dashed var(--pics-blue-200); border-radius: 12px; color: #334155; }
-.debug strong { color: var(--pics-blue-900); }
-</style>
+  <link rel="stylesheet" href="Assets/css/pics_theme.css">
+  <style>
+    /* ===== PICS blue theme - page specific (visual only) ===== */
+    body {
+      background: var(--pics-page-bg);
+      font-family: var(--pics-font);
+      color: var(--pics-ink);
+      min-height: 100vh;
+    }
+
+    .topbar h3 {
+      color: var(--pics-blue-900);
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: -.3px;
+    }
+
+    .muted {
+      color: var(--pics-muted);
+    }
+
+    .form-container {
+      border-radius: 20px;
+      border: 1px solid var(--pics-line);
+      box-shadow: var(--pics-shadow);
+      padding: 24px;
+    }
+
+    .cards {
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      border: 0;
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(15, 45, 110, .22);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px rgba(15, 45, 110, .30);
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      right: -40px;
+      top: -50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .10);
+      pointer-events: none;
+    }
+
+    .stat-card:nth-child(1) {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    }
+
+    .stat-card:nth-child(2) {
+      background: linear-gradient(135deg, #0369a1, #0ea5e9);
+    }
+
+    .stat-card:nth-child(3) {
+      background: linear-gradient(135deg, #0a1f44, #1e40af);
+    }
+
+    .stat-card h6 {
+      color: rgba(255, 255, 255, .85);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .8px;
+    }
+
+    .stat-card .stat {
+      color: #fff;
+      font-size: 28px;
+      letter-spacing: -.3px;
+    }
+
+    .stat-card .muted {
+      color: rgba(255, 255, 255, .78);
+      font-size: 12px;
+    }
+
+    .chart-box {
+      border-radius: 18px;
+      border: 1px solid var(--pics-line);
+      box-shadow: var(--pics-shadow);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .chart-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pics-blue-700), var(--pics-sky), transparent);
+    }
+
+    .chart-box strong {
+      color: var(--pics-ink);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    #summarySmall {
+      background: var(--pics-blue-50);
+      color: var(--pics-blue-700);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .debug {
+      background: #f7faff;
+      border: 1px dashed var(--pics-blue-200);
+      border-radius: 12px;
+      color: #334155;
+    }
+
+    .debug strong {
+      color: var(--pics-blue-900);
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV6LB6DN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
 </head>
+
 <body>
   <div class="page-wrap">
     <div class="topbar">
-      <button class="back-circle" onclick="goBack()" aria-label="Back" style="display: none;"><i class="fa fa-arrow-left"></i></button>
+      <button class="back-circle" onclick="goBack()" aria-label="Back" style="display: none;"><i
+          class="fa fa-arrow-left"></i></button>
       <button class="logout-btn" id="logoutBtn">Logout</button>
 
       <div>
@@ -159,242 +383,243 @@ body { background: var(--pics-page-bg); font-family: var(--pics-font); color: va
   <script>
     // keep your existing Supabase session check
 
-window.supabaseClient.auth
-  .getSession()
-  .then(({ data }) => {
-    if (!data.session) {
-      window.location.href = "Login_Admin.html";
-      return;
-    }
+    window.supabaseClient.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!data.session) {
+          window.location.href = "Login_Admin.html";
+          return;
+        }
 
 
-    // ROLE-BASED BACK BUTTON CONTROL
-    const role = data.session.user.user_metadata?.role;
-    if (role === "staff") {
-        window.location.href = "Login_Admin.html";
-    } 
-    });
-document.getElementById("logoutBtn")?.addEventListener("click", logoutUser);
+        // ROLE-BASED BACK BUTTON CONTROL
+        const role = data.session.user.user_metadata?.role;
+        if (role === "staff") {
+          window.location.href = "Login_Admin.html";
+        }
+      });
+    document.getElementById("logoutBtn")?.addEventListener("click", logoutUser);
 
-    function goBack(){ window.location.href = "Dashboard_Admin.html"; }
+    function goBack() { window.location.href = "Dashboard_Admin.html"; }
   </script>
 
   <script>
-  /******************************
-   * CONFIG
-   ******************************/
-  const WORKER_PUBLIC_URL = "https://flat-resonance-1865.skpradhas.workers.dev"; // your worker
-  const MIN_FETCH_INTERVAL_MS = 800; // prevent accidental repeated calls
+    /******************************
+     * CONFIG
+     ******************************/
+    const WORKER_PUBLIC_URL = "https://flat-resonance-1865.skpradhas.workers.dev"; // your worker
+    const MIN_FETCH_INTERVAL_MS = 800; // prevent accidental repeated calls
 
-  /******************************
-   * Chart setup
-   ******************************/
-  let visitsChart;
-  function renderChart(labels = [], values = []) {
-  const ctx = document.getElementById("visitsChart").getContext("2d");
-  if (visitsChart) visitsChart.destroy();
-  visitsChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels,
-      datasets: [{
-        label: 'Visits',
-        data: values,
-        fill: true,
-        tension: 0.28,
-        pointRadius: 3,
-        borderWidth: 2
-      }]
-    },
-    options: {
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { grid: { display: false }, ticks: { autoSkip: true } },
-        y: { beginAtZero: true, ticks: { precision:0 } }
-      },
-      // IMPORTANT: keep maintainAspectRatio true, chart will use the canvas size above
-      maintainAspectRatio: true,
-      // aspectRatio is width/height ratio — since we set a fixed CSS height, a modest ratio is fine
-      aspectRatio: 4, 
-      responsive: true
+    /******************************
+     * Chart setup
+     ******************************/
+    let visitsChart;
+    function renderChart(labels = [], values = []) {
+      const ctx = document.getElementById("visitsChart").getContext("2d");
+      if (visitsChart) visitsChart.destroy();
+      visitsChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Visits',
+            data: values,
+            fill: true,
+            tension: 0.28,
+            pointRadius: 3,
+            borderWidth: 2
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { autoSkip: true } },
+            y: { beginAtZero: true, ticks: { precision: 0 } }
+          },
+          // IMPORTANT: keep maintainAspectRatio true, chart will use the canvas size above
+          maintainAspectRatio: true,
+          // aspectRatio is width/height ratio — since we set a fixed CSS height, a modest ratio is fine
+          aspectRatio: 4,
+          responsive: true
+        }
+      });
     }
-  });
-}
 
 
-  /******************************
-   * Fetch + UI logic
-   ******************************/
-  let isFetching = false;
-  let lastFetchTime = 0;
+    /******************************
+     * Fetch + UI logic
+     ******************************/
+    let isFetching = false;
+    let lastFetchTime = 0;
 
- 
 
-  function setLoadingUI() {
-    document.getElementById("totalVisitors").textContent = "Loading...";
-    document.getElementById("todayVisitors").textContent = "Loading...";
-    document.getElementById("summarySmall").textContent = "Loading...";
-  }
 
-  function setErrorUI(msg) {
-    document.getElementById("totalVisitors").textContent = "—";
-    document.getElementById("todayVisitors").textContent = "—";
-    document.getElementById("summarySmall").textContent = msg || "Failed to load";
-    document.getElementById("lastUpdated").textContent = new Date().toLocaleString();
-  }
+    function setLoadingUI() {
+      document.getElementById("totalVisitors").textContent = "Loading...";
+      document.getElementById("todayVisitors").textContent = "Loading...";
+      document.getElementById("summarySmall").textContent = "Loading...";
+    }
 
-  // compute today index in returned date array using IST timezone (UTC+5:30)
-  function getTodayIndexFromDates(dates) {
-    if (!Array.isArray(dates) || dates.length === 0) return -1;
-    const now = new Date();
-    const istTime = new Date(now.getTime() + (5.5 * 60 * 60 * 1000));
-    const istISODate = istTime.toISOString().substring(0, 10);
-    return dates.indexOf(istISODate);
-  }
+    function setErrorUI(msg) {
+      document.getElementById("totalVisitors").textContent = "—";
+      document.getElementById("todayVisitors").textContent = "—";
+      document.getElementById("summarySmall").textContent = msg || "Failed to load";
+      document.getElementById("lastUpdated").textContent = new Date().toLocaleString();
+    }
 
-  async function fetchVisits(days = 7) {
-    // guard: avoid repeating too often
-    const now = Date.now();
-    if (isFetching) return null;
-    if (now - lastFetchTime < MIN_FETCH_INTERVAL_MS) return null;
+    // compute today index in returned date array using IST timezone (UTC+5:30)
+    function getTodayIndexFromDates(dates) {
+      if (!Array.isArray(dates) || dates.length === 0) return -1;
+      const now = new Date();
+      const istTime = new Date(now.getTime() + (5.5 * 60 * 60 * 1000));
+      const istISODate = istTime.toISOString().substring(0, 10);
+      return dates.indexOf(istISODate);
+    }
 
-    isFetching = true;
-    setLoadingUI();
+    async function fetchVisits(days = 7) {
+      // guard: avoid repeating too often
+      const now = Date.now();
+      if (isFetching) return null;
+      if (now - lastFetchTime < MIN_FETCH_INTERVAL_MS) return null;
 
-    // cache-buster param to force fresh Worker results
-    const url = `${WORKER_PUBLIC_URL}?days=${encodeURIComponent(days)}&_ts=${Date.now()}`;
+      isFetching = true;
+      setLoadingUI();
 
-    try {
-      const resp = await fetch(url, { cache: "no-cache" });
-      const txt = await resp.text();
-      lastFetchTime = Date.now();
+      // cache-buster param to force fresh Worker results
+      const url = `${WORKER_PUBLIC_URL}?days=${encodeURIComponent(days)}&_ts=${Date.now()}`;
 
-      // try parse JSON, else return error
-      let json;
-      try { json = JSON.parse(txt); } catch (e) {
-        debugOut({ error: "invalid_json", body: txt });
-        setErrorUI("Invalid response");
+      try {
+        const resp = await fetch(url, { cache: "no-cache" });
+        const txt = await resp.text();
+        lastFetchTime = Date.now();
+
+        // try parse JSON, else return error
+        let json;
+        try { json = JSON.parse(txt); } catch (e) {
+          debugOut({ error: "invalid_json", body: txt });
+          setErrorUI("Invalid response");
+          return null;
+        }
+
+        // show warnings if present
+        if (json?.warnings && Array.isArray(json.warnings) && json.warnings.length > 0) {
+          debugOut(json.warnings);
+        } else {
+          debugOut(json);
+        }
+
+        // result validation
+        if (!json || !Array.isArray(json.dates) || !Array.isArray(json.visits)) {
+          setErrorUI("No data");
+          return null;
+        }
+
+        return json;
+      } catch (err) {
+        debugOut({ error: String(err) });
+        setErrorUI("Fetch failed");
         return null;
+      } finally {
+        isFetching = false;
+        // small delay before allowing another fetch
+        setTimeout(() => { lastFetchTime = Date.now(); }, 300);
       }
+    }
 
-      // show warnings if present
-      if (json?.warnings && Array.isArray(json.warnings) && json.warnings.length > 0) {
-        debugOut(json.warnings);
-      } else {
-        debugOut(json);
+    function debugOut(obj) {
+      const el = document.getElementById("workerDebugText");
+      try {
+        el.textContent = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
+      } catch (e) {
+        el.textContent = String(obj);
       }
-
-      // result validation
-      if (!json || !Array.isArray(json.dates) || !Array.isArray(json.visits)) {
+    }
+    function updateUIWithData(data) {
+      if (!data || !Array.isArray(data.dates) || data.dates.length === 0) {
         setErrorUI("No data");
-        return null;
+        renderChart([], []);
+        return;
       }
 
-      return json;
-    } catch (err) {
-      debugOut({ error: String(err) });
-      setErrorUI("Fetch failed");
-      return null;
-    } finally {
-      isFetching = false;
-      // small delay before allowing another fetch
-      setTimeout(()=> { lastFetchTime = Date.now(); }, 300);
-    }
-  }
-
-   function debugOut(obj) {
-    const el = document.getElementById("workerDebugText");
-    try {
-      el.textContent = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
-    } catch (e) {
-      el.textContent = String(obj);
-    }
-  }
-  function updateUIWithData(data) {
-    if (!data || !Array.isArray(data.dates) || data.dates.length === 0) {
-      setErrorUI("No data");
-      renderChart([], []);
-      return;
-    }
-
-    // compute total/today with fallbacks
-    let total = Number(data.total || 0);
-    if ((!total || total === 0) && Array.isArray(data.visits)) {
-      total = data.visits.reduce((a,b) => a + Number(b || 0), 0);
-    }
-
-    let today = Number(data.today || 0);
-    if ((!today || today === 0)) {
-      const idx = getTodayIndexFromDates(data.dates);
-      if (idx >= 0 && data.visits && data.visits.length > idx) {
-        today = Number(data.visits[idx] || 0);
-      } else {
-        // fallback: last non-zero day
-        const rev = [...(data.visits || [])].reverse();
-        today = rev.find(v => Number(v) > 0) ?? 0;
+      // compute total/today with fallbacks
+      let total = Number(data.total || 0);
+      if ((!total || total === 0) && Array.isArray(data.visits)) {
+        total = data.visits.reduce((a, b) => a + Number(b || 0), 0);
       }
-    }
 
-    document.getElementById("totalVisitors").textContent = total.toLocaleString();
-    document.getElementById("todayVisitors").textContent = (today || 0).toLocaleString();
-    document.getElementById("lastUpdated").textContent = new Date().toLocaleString();
-    document.getElementById("summarySmall").textContent = `${total.toLocaleString()} visits • ${(today||0).toLocaleString()} today`;
-
-    renderChart(data.dates || [], data.visits || []);
-  }
-
-  /******************************
-   * Range wiring (robust + debounced)
-   ******************************/
-  function parseDaysFromSelect(sel) {
-    if (!sel) return 7;
-    const v = (sel.value || "").toString().trim();
-    if (/^\d+$/.test(v)) return Number(v);
-    const text = (sel.options[sel.selectedIndex]?.text || "");
-    const m = text.match(/(\d{1,3})/);
-    if (m) return Number(m[1]);
-    return 7;
-  }
-
-  function initRange() {
-    const sel = document.getElementById("rangeSelect");
-    if (!sel) return;
-
-    // normalize option values to numbers
-    for (const opt of Array.from(sel.options)) {
-      if (!/^\d+$/.test(opt.value)) {
-        const m = (opt.text || "").match(/(\d{1,3})/);
-        opt.value = m ? m[1] : "7";
+      let today = Number(data.today || 0);
+      if ((!today || today === 0)) {
+        const idx = getTodayIndexFromDates(data.dates);
+        if (idx >= 0 && data.visits && data.visits.length > idx) {
+          today = Number(data.visits[idx] || 0);
+        } else {
+          // fallback: last non-zero day
+          const rev = [...(data.visits || [])].reverse();
+          today = rev.find(v => Number(v) > 0) ?? 0;
+        }
       }
+
+      document.getElementById("totalVisitors").textContent = total.toLocaleString();
+      document.getElementById("todayVisitors").textContent = (today || 0).toLocaleString();
+      document.getElementById("lastUpdated").textContent = new Date().toLocaleString();
+      document.getElementById("summarySmall").textContent = `${total.toLocaleString()} visits • ${(today || 0).toLocaleString()} today`;
+
+      renderChart(data.dates || [], data.visits || []);
     }
 
-    let debounceTimer = null;
-    sel.addEventListener("change", () => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(async () => {
+    /******************************
+     * Range wiring (robust + debounced)
+     ******************************/
+    function parseDaysFromSelect(sel) {
+      if (!sel) return 7;
+      const v = (sel.value || "").toString().trim();
+      if (/^\d+$/.test(v)) return Number(v);
+      const text = (sel.options[sel.selectedIndex]?.text || "");
+      const m = text.match(/(\d{1,3})/);
+      if (m) return Number(m[1]);
+      return 7;
+    }
+
+    function initRange() {
+      const sel = document.getElementById("rangeSelect");
+      if (!sel) return;
+
+      // normalize option values to numbers
+      for (const opt of Array.from(sel.options)) {
+        if (!/^\d+$/.test(opt.value)) {
+          const m = (opt.text || "").match(/(\d{1,3})/);
+          opt.value = m ? m[1] : "7";
+        }
+      }
+
+      let debounceTimer = null;
+      sel.addEventListener("change", () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(async () => {
+          const days = parseDaysFromSelect(sel);
+          const data = await fetchVisits(days);
+          if (data) updateUIWithData(data);
+        }, 180);
+      });
+
+      // initial load
+      setTimeout(async () => {
         const days = parseDaysFromSelect(sel);
         const data = await fetchVisits(days);
         if (data) updateUIWithData(data);
-      }, 180);
-    });
+      }, 80);
+    }
 
-    // initial load
-    setTimeout(async () => {
-      const days = parseDaysFromSelect(sel);
-      const data = await fetchVisits(days);
-      if (data) updateUIWithData(data);
-    }, 80);
-  }
-
-  // When DOM ready
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initRange);
-  } else {
-    initRange();
-  }
+    // When DOM ready
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initRange);
+    } else {
+      initRange();
+    }
 
 
 
   </script>
 </body>
+
 </html>

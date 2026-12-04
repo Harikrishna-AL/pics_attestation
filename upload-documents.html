@@ -13,6 +13,12 @@
 
     gtag('config', 'G-VLBZ70LB11');
   </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV6LB6DN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Upload your documents | PICS</title>
@@ -251,19 +257,22 @@
 
             <div class="upload-field">
               <label for="upName">Full name</label>
-              <input type="text" id="upName" name="name" autocomplete="name" maxlength="80" placeholder="As on your passport" required>
+              <input type="text" id="upName" name="name" autocomplete="name" maxlength="80"
+                placeholder="As on your passport" required>
               <p class="upload-error" id="upNameErr" role="alert"></p>
             </div>
 
             <div class="upload-row">
               <div class="upload-field">
                 <label for="upEmail">Email</label>
-                <input type="email" id="upEmail" name="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" required>
+                <input type="email" id="upEmail" name="email" autocomplete="email" inputmode="email" maxlength="120"
+                  placeholder="you@example.com" required>
                 <p class="upload-error" id="upEmailErr" role="alert"></p>
               </div>
               <div class="upload-field">
                 <label for="upPhone">Phone number</label>
-                <input type="tel" id="upPhone" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+                <input type="tel" id="upPhone" name="phone" autocomplete="tel-national" inputmode="numeric"
+                  maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
                 <p class="upload-error" id="upPhoneErr" role="alert"></p>
               </div>
             </div>
@@ -274,7 +283,8 @@
               <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
               <p class="upload-drop-title">Drag &amp; drop files here, or <span>browse</span></p>
               <p class="upload-drop-hint">PDF or ZIP &middot; up to 3 files &middot; max 5&nbsp;MB each</p>
-              <input type="file" id="upFiles" name="files" accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed" multiple hidden>
+              <input type="file" id="upFiles" name="files"
+                accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed" multiple hidden>
             </div>
             <p class="upload-error" id="upFilesErr" role="alert"></p>
 
@@ -303,14 +313,19 @@
           <aside class="upload-side">
             <h2 class="upload-heading">Before you upload</h2>
             <ul class="upload-tips">
-              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Scan each document clearly, with all four corners visible.</li>
-              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Put several pages of one document into a single PDF.</li>
-              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>More than 3 files? Add them to one ZIP file.</li>
-              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Only PDF and ZIP files are accepted, up to 5&nbsp;MB each.</li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Scan each document clearly, with all four
+                corners visible.</li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Put several pages of one document into a
+                single PDF.</li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>More than 3 files? Add them to one ZIP file.
+              </li>
+              <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Only PDF and ZIP files are accepted, up to
+                5&nbsp;MB each.</li>
             </ul>
             <p class="upload-side-note">Prefer to talk first?
               <a href="https://wa.me/918369820334" target="_blank" rel="noopener">Chat on WhatsApp</a> or call
-              <a href="tel:+918369820334">+91 83698 20334</a>.</p>
+              <a href="tel:+918369820334">+91 83698 20334</a>.
+            </p>
           </aside>
         </div>
       </div>

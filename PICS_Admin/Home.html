@@ -9,6 +9,15 @@
     <link rel="stylesheet" href="Assets/css/Admin_common.css">
     <script src="Assets/js/message.js" defer></script>
 
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MV6LB6DN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+    </script>
+
     <style>
         :root {
             --bg-1: #021b2b;
@@ -354,13 +363,15 @@
         <div class="menu-item" onclick="location.href='UploadDashboard.html'">
             <div class="icon-wrap">
                 <!-- cloud-upload icon (drawn in the page, no image file needed) -->
-                <svg viewBox="0 0 64 64" role="img" aria-label="Data Upload Dashboard" fill="none" stroke="#1e40af" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 44h-1a11 11 0 0 1-1.6-21.9A15 15 0 0 1 46.4 25 10 10 0 0 1 45 44h-1"/>
-                    <path d="M32 52V30"/>
-                    <path d="M23 38l9-9 9 9"/>
+                <svg viewBox="0 0 64 64" role="img" aria-label="Data Upload Dashboard" fill="none" stroke="#1e40af"
+                    stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 44h-1a11 11 0 0 1-1.6-21.9A15 15 0 0 1 46.4 25 10 10 0 0 1 45 44h-1" />
+                    <path d="M32 52V30" />
+                    <path d="M23 38l9-9 9 9" />
                 </svg>
             </div>
-            <button onclick="event.stopPropagation(); location.href='UploadDashboard.html'">Data Upload Dashboard</button>
+            <button onclick="event.stopPropagation(); location.href='UploadDashboard.html'">Data Upload
+                Dashboard</button>
         </div>
 
     </main>
